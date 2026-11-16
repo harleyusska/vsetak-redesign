@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВсеТак — каталог (концепт)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.cat-head h1{font-size:40px;line-height:1.1}
+.cat-head p{color:var(--muted);margin-top:6px}
+.quick-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 18px}
+.qc{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;transition:all .15s}
+.qc img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.qc:hover{border-color:#cdb6e2}
+.qc.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.layout{display:grid;grid-template-columns:270px 1fr;gap:32px;align-items:start}
+aside.filters{position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin;padding-right:6px}
+.fgroup{border-bottom:1px solid var(--line);padding:16px 0}
+.fgroup:first-child{padding-top:0}
+.fgroup h4{font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between}
+.fgroup h4 small{color:var(--muted);font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;padding:5px 0;cursor:pointer}
+.chk input{appearance:none;width:20px;height:20px;border:1.5px solid #cfc5d8;border-radius:6px;display:grid;place-items:center;flex:none;transition:all .15s;margin:0}
+.chk input:checked{background:var(--brand);border-color:var(--brand)}
+.chk input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk span.c{margin-left:auto;color:var(--muted);font-size:12.5px}
+.chk small{display:block;color:var(--muted);font-size:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:700;line-height:1.2}
+.seg button small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.seg button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.price-in{display:flex;gap:8px;align-items:center}
+.price-in input{width:100%;min-width:0;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--brand);margin-top:10px}
+.toggle{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;cursor:pointer}
+.toggle input{appearance:none;width:42px;height:24px;border-radius:12px;background:#d8cfe0;position:relative;transition:background .2s;margin:0}
+.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked{background:var(--ok)}
+.toggle input:checked::after{transform:translateX(18px)}
+.help{font-size:12.5px;color:var(--brand);font-weight:600;margin-top:8px;display:inline-block}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.active{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.achip{background:var(--brand-soft);color:var(--brand-ink);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.achip button{width:18px;height:18px;border-radius:50%;background:rgba(122,63,168,.15);display:grid;place-items:center;font-size:12px}
+.clear{font-size:13px;color:var(--muted);text-decoration:underline}
+.count{font-size:14px;color:var(--muted)}
+.count b{color:var(--ink)}
+.sort{height:42px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;background:#fff;font-weight:600;font-size:14px}
+.mfbtn{display:none}
+
+.promo-tile{grid-column:span 2;border-radius:16px;background:linear-gradient(135deg,#2a1840,#7a3fa8);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;overflow:hidden;min-height:260px}
+.promo-tile h3{font-size:26px;line-height:1.15}
+.promo-tile p{color:#e3d6f0;font-size:14px}
+.promo-tile .btn{align-self:flex-start}
+.promo-tile .gem{position:absolute;right:-20px;bottom:-30px;font-size:160px;opacity:.18;transform:rotate(-12deg)}
+.nores{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);background:#fff;border-radius:16px;border:1px dashed var(--line)}
+.more-wrap{text-align:center;margin-top:28px}
+.more-wrap small{display:block;color:var(--muted);margin-bottom:12px}
+.more-wrap .prog{width:220px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px;overflow:hidden}
+.more-wrap .prog i{display:block;height:100%;width:2%;background:var(--brand)}
+
+.seo{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border-radius:22px;padding:30px;border:1px solid var(--line)}
+.seo h2{font-size:22px;margin-bottom:10px}
+.seo p{color:#4a4253;font-size:14px}
+
+.sheet-h{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.filters{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:82vh;background:#fff;z-index:63;border-radius:22px 22px 0 0;padding:0 20px 90px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.15)}
+  aside.filters.on{transform:none}
+  .sheet-h{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:18px 0 12px;z-index:2;font-weight:800;font-size:18px}
+  .sheet-h::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;border-radius:2px;background:#ddd;transform:translateX(-50%)}
+  .sheet-go{position:fixed;left:16px;right:16px;bottom:16px;z-index:64;display:none}
+  aside.filters.on ~ .sheet-go{display:flex}
+  .mfbtn{display:flex}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .promo-tile{grid-column:1/-1;min-height:0}
+}
+@media (max-width:640px){
+  .cat-head h1{font-size:28px}
+  .bar{position:sticky;top:108px;z-index:5;background:var(--bg);padding:8px 0;margin:0}
+  .sort{flex:1}
+  .count{display:none}
+  .seo{grid-template-columns:1fr;padding:22px}
+}
+@media (min-width:901px){.sheet-go{display:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="crumbs"><a href="home.html">Головна</a>/<span style="color:var(--ink)" id="crumb">Алмазна мозаїка</span></div>
+  <div class="cat-head">
+    <div><h1 class="serif" id="title">Алмазна мозаїка</h1><p>Набори з усім необхідним · лак у подарунок · відправка в день замовлення</p></div>
+  </div>
+  <div class="quick-chips" id="qchips"></div>
+
+  <div class="layout">
+    <aside class="filters" id="filters">
+      <div class="sheet-h">Фільтри <button id="fClose" aria-label="Закрити"><svg class="i"><use href="#close"/></svg></button></div>
+      <div class="fgroup">
+        <label class="toggle">Тільки в наявності <input type="checkbox" id="fStock" checked></label>
+        <label class="toggle" style="margin-top:12px">🌱 Для початківців <input type="checkbox" id="fBeg"></label>
+      </div>
+      <div class="fgroup"><h4>Тип</h4>
+        <label class="chk"><input type="checkbox" name="type" value="mosaic">Алмазна мозаїка<span class="c" data-c="type:mosaic"></span></label>
+        <label class="chk"><input type="checkbox" name="type" value="pbn">Картина за номерами<span class="c" data-c="type:pbn"></span></label>
+      </div>
+      <div class="fgroup"><h4>Розмір <small>см</small></h4>
+        <div class="seg" id="fSize">
+          <button data-v="s">Міні<small>до 30×40</small></button>
+          <button data-v="m">Середні<small>40×40–40×60</small></button>
+          <button data-v="l">Великі<small>від 45×65</small></button>
+        </div>
+        <a class="help" href="home.html#sizes">📐 Приміряти розмір на стіні</a>
+      </div>
+      <div class="fgroup"><h4>Скільки часу <small>орієнтовно</small></h4>
+        <label class="chk"><input type="checkbox" name="time" value="s">Кілька вечорів<small style="margin-left:auto">до 20 год</small></label>
+        <label class="chk"><input type="checkbox" name="time" value="m">1–2 тижні<small style="margin-left:auto">20–40 год</small></label>
+        <label class="chk"><input type="checkbox" name="time" value="l">Довгий проєкт<small style="margin-left:auto">40+ год</small></label>
+      </div>
+      <div class="fgroup"><h4>Тематика</h4><div id="fTheme"></div></div>
+      <div class="fgroup"><h4>Ціна <small id="pLbl">до 2 400 ₴</small></h4>
+        <input type="range" id="fPrice" min="400" max="2400" step="50" value="2400">
+      </div>
+      <div class="fgroup"><h4>Особливості</h4>
+        <label class="chk"><input type="checkbox" name="feat" value="holo">💎 Голограмні стрази</label>
+        <label class="chk"><input type="checkbox" name="feat" value="sale">🔥 Зі знижкою</label>
+        <label class="chk"><input type="checkbox" name="feat" value="new">✨ Новинки</label>
+      </div>
+    </aside>
+    <button class="btn btn-main sheet-go" id="fGo">Показати товари</button>
+
+    <div>
+      <div class="bar">
+        <div class="active" id="active"></div>
+        <div style="display:flex;gap:10px;align-items:center;flex:1;justify-content:flex-end">
+          <button class="btn btn-ghost btn-sm mfbtn" id="fOpen"><svg class="i"><use href="#filter"/></svg>Фільтри <span id="fN"></span></button>
+          <span class="count">Знайдено <b id="cnt">0</b> наборів</span>
+          <select class="sort" id="sort" aria-label="Сортування"><option value="pop">Популярні</option><option value="new">Новинки</option><option value="cheap">Спочатку дешевші</option><option value="exp">Спочатку дорожчі</option><option value="time">Найшвидші у виконанні</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="more-wrap"><small>Показано <span id="shown">0</span> з 1 240</small><div class="prog"><i></i></div><button class="btn btn-ghost" onclick="toast('Тут довантажаться наступні 24 товари (демо)')">Показати ще 24</button></div>
+    </div>
+  </div>
+
+  <section class="seo">
+    <div><h2 class="serif">Алмазна мозаїка: як обрати перший набір</h2><p>Для старту обирайте розмір 30×40 або 40×50 см з квадратними стразами і підрамником — так полотно не деформується, а ряди виходять рівними. Сюжети з великими однотонними ділянками (небо, сніг) викладаються швидше і подобаються початківцям.</p></div>
+    <div><h2 class="serif">Доставка по всій Україні</h2><p>Відправляємо Новою Поштою в день замовлення до 17:00: у відділення, поштомат або кур'єром. Безкоштовна доставка від 1500 ₴, оплата при отриманні або онлайн. Текстовий SEO-блок живе внизу сторінки, а не над товарами.</p></div>
+  </section>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+const P=new URLSearchParams(location.search);
+mountLayout(P.get('type')==='pbn'?'pbn':P.get('theme')==='Новорічні'?'xmas':'mosaic');
+const F={stock:true,beg:P.get('level')==='1',type:new Set(P.get('type')?[P.get('type')]:[]),size:null,time:new Set(),theme:new Set(P.get('theme')?[P.get('theme')]:[]),price:2400,feat:new Set(P.get('sale')?['sale']:[])};
+const q=(P.get('q')||'').toLowerCase();
+if(q){$('.search input').value=P.get('q')}
+const sizeCls=p=>p.area<=1200?'s':p.area<=2400?'m':'l';
+const timeCls=p=>p.hours<=20?'s':p.hours<=40?'m':'l';
+
+// theme list
+$('#fTheme').innerHTML=THEMES.map(t=>`<label class="chk"><input type="checkbox" name="theme" value="${t}">${t}<span class="c" data-c="theme:${t}"></span></label>`).join('');
+$('#qchips').innerHTML=`<button class="qc" data-t="">Усі</button>`+THEMES.map(t=>{const p=PRODUCTS.find(x=>x.theme===t);return `<button class="qc" data-t="${t}"><img src="${p.img}" alt="">${t}</button>`}).join('');
+
+function match(p,skip){
+  if(F.stock&&false)return false;
+  if(F.beg&&p.level>1&&skip!=='beg')return false;
+  if(skip!=='type'&&F.type.size&&!F.type.has(p.type))return false;
+  if(F.size&&sizeCls(p)!==F.size)return false;
+  if(F.time.size&&!F.time.has(timeCls(p)))return false;
+  if(skip!=='theme'&&F.theme.size&&!F.theme.has(p.theme))return false;
+  if(p.price>F.price)return false;
+  if(F.feat.size&&![...F.feat].some(f=>p.label===f))return false;
+  if(q&&!(p.name+' '+p.theme+' '+p.size).toLowerCase().includes(q))return false;
+  return true;
+}
+function render(){
+  let list=PRODUCTS.filter(p=>match(p));
+  const s=$('#sort').value;
+  if(s==='cheap')list.sort((a,b)=>a.price-b.price);
+  if(s==='exp')list.sort((a,b)=>b.price-a.price);
+  if(s==='time')list.sort((a,b)=>a.hours-b.hours);
+  if(s==='new')list.sort((a,b)=>(b.label==='new')-(a.label==='new'));
+  let html=list.map(card);
+  if(list.length>6){const tile=`<div class="promo-tile"><span class="gem">💎</span><div><span class="eyebrow" style="color:var(--accent)">Вперше?</span><h3 class="serif">Підберемо набір за 30 секунд</h3><p>3 запитання — і добірка за вашим досвідом, часом і сюжетом.</p></div><a class="btn btn-light btn-sm" href="home.html#quiz">Пройти підбір →</a></div>`;html.splice(6,0,tile)}
+  $('#grid').innerHTML=list.length?html.join(''):`<div class="nores"><div style="font-size:40px">🔍</div><b style="color:var(--ink);font-size:18px">Нічого не знайшли</b><p>Спробуйте прибрати один із фільтрів</p><button class="btn btn-ghost btn-sm" style="margin-top:14px" onclick="resetF()">Скинути фільтри</button></div>`;
+  $('#cnt').textContent=list.length;$('#shown').textContent=list.length;$('#fGo').textContent=`Показати ${list.length} наборів`;
+  // counters
+  $$('[data-c]').forEach(e=>{const [k,v]=e.dataset.c.split(':');e.textContent=PRODUCTS.filter(p=>p[k]===v&&match(p,k)).length});
+  // active chips
+  const chips=[];
+  F.type.forEach(v=>chips.push(['type',v,v==='pbn'?'За номерами':'Мозаїка']));
+  if(F.size)chips.push(['size',F.size,{s:'Міні',m:'Середні',l:'Великі'}[F.size]]);
+  F.time.forEach(v=>chips.push(['time',v,{s:'До 20 год',m:'20–40 год',l:'40+ год'}[v]]));
+  F.theme.forEach(v=>chips.push(['theme',v,v]));
+  F.feat.forEach(v=>chips.push(['feat',v,{holo:'Голограмні',sale:'Знижка',new:'Новинки'}[v]]));
+  if(F.beg)chips.push(['beg',1,'Для початківців']);
+  if(F.price<2400)chips.push(['price',0,'до '+fmt(F.price)]);
+  $('#active').innerHTML=chips.map(([k,v,t])=>`<span class="achip">${t}<button data-k="${k}" data-v="${v}" aria-label="Прибрати">✕</button></span>`).join('')+(chips.length?'<button class="clear" onclick="resetF()">Скинути все</button>':'');
+  $('#fN').textContent=chips.length?`· ${chips.length}`:'';
+  $$('.qc').forEach(b=>b.classList.toggle('on',b.dataset.t?F.theme.has(b.dataset.t)&&F.theme.size===1:!F.theme.size));
+  const t=F.type.size===1&&F.type.has('pbn')?'Картини за номерами':F.theme.size===1?`${[...F.theme][0]} сюжети`:'Алмазна мозаїка';
+  $('#title').textContent=t;$('#crumb').textContent=t;
+  syncInputs();
+}
+function syncInputs(){
+  $$('input[name=type]').forEach(i=>i.checked=F.type.has(i.value));
+  $$('input[name=theme]').forEach(i=>i.checked=F.theme.has(i.value));
+  $$('input[name=time]').forEach(i=>i.checked=F.time.has(i.value));
+  $$('input[name=feat]').forEach(i=>i.checked=F.feat.has(i.value));
+  $$('#fSize button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.size));
+  $('#fBeg').checked=F.beg;$('#fPrice').value=F.price;$('#pLbl').textContent='до '+fmt(F.price);
+}
+function resetF(){F.type.clear();F.size=null;F.time.clear();F.theme.clear();F.feat.clear();F.beg=false;F.price=2400;render()}
+document.addEventListener('change',e=>{const i=e.target;
+  if(['type','theme','time','feat'].includes(i.name)){i.checked?F[i.name].add(i.value):F[i.name].delete(i.value);render()}
+  if(i.id==='fBeg'){F.beg=i.checked;render()} if(i.id==='fStock'){F.stock=i.checked;render()} if(i.id==='sort')render();});
+$('#fPrice').oninput=e=>{F.price=+e.target.value;render()};
+$$('#fSize button').forEach(b=>b.onclick=()=>{F.size=F.size===b.dataset.v?null:b.dataset.v;render()});
+$('#active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;
+  if(k==='size')F.size=null;else if(k==='beg')F.beg=false;else if(k==='price')F.price=2400;else F[k].delete(v);render()});
+$('#qchips').addEventListener('click',e=>{const b=e.target.closest('.qc');if(!b)return;F.theme.clear();if(b.dataset.t)F.theme.add(b.dataset.t);render()});
+$('#fOpen').onclick=()=>{$('#filters').classList.add('on');$('#scrim').classList.add('on')};
+const closeF=()=>{$('#filters').classList.remove('on');$('#scrim').classList.remove('on')};
+$('#fClose').onclick=closeF;$('#fGo').onclick=closeF;$('#scrim').addEventListener('click',closeF);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВсеТак — оформлення (концепт)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.co{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;margin-top:8px}
+.co h1{font-size:36px;margin-bottom:6px}
+.stepper{display:flex;gap:8px;margin:14px 0 24px;font-size:13px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.stepper span{display:flex;align-items:center;gap:8px}
+.stepper i{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}
+.stepper .on{color:var(--ink)}.stepper .on i{background:var(--brand);color:#fff}
+.stepper .ok i{background:var(--ok);color:#fff}
+.panel{background:#fff;border-radius:20px;border:1px solid var(--line);padding:24px;margin-bottom:16px}
+.panel h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.panel h2 .n{width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-family:Manrope}
+.panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{position:relative}
+.fld input,.fld select,.fld textarea{width:100%;height:54px;border:1.5px solid var(--line);border-radius:13px;padding:20px 14px 6px;background:#fff;outline:none;transition:border-color .15s}
+.fld textarea{height:80px;padding-top:24px;resize:vertical}
+.fld label{position:absolute;left:15px;top:16px;color:var(--muted);font-size:15px;pointer-events:none;transition:all .15s}
+.fld input:focus,.fld textarea:focus{border-color:var(--brand)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:7px;font-size:11.5px;font-weight:600}
+.fld.full{grid-column:1/-1}
+.fld .ok{position:absolute;right:14px;top:17px;color:var(--ok);opacity:0;transition:opacity .2s}
+.fld.valid .ok{opacity:1}
+.fld.err input{border-color:var(--sale)}
+.fld .e{color:var(--sale);font-size:12px;margin-top:4px;display:none}
+.fld.err .e{display:block}
+.login-hint{font-size:13px;color:var(--muted);margin-top:12px}
+.login-hint a{color:var(--brand);font-weight:700}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .15s;background:#fff}
+.opt:hover{border-color:#cdb6e2}
+.opt.on{border-color:var(--brand);background:#fbf8fd;box-shadow:inset 0 0 0 1px var(--brand)}
+.opt input{appearance:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #cfc5d8;flex:none;margin:0;display:grid;place-items:center}
+.opt input:checked{border-color:var(--brand)}
+.opt input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.opt .ic{width:42px;height:42px;border-radius:11px;background:var(--bg);display:grid;place-items:center;color:var(--brand);flex:none;font-weight:800;font-size:12px}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--muted);font-size:13px}
+.opt .r{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.opt .r small{display:block;color:var(--ok);font-weight:700}
+.sub-area{margin:-2px 0 4px 0;padding:14px;border-radius:0 0 14px 14px;background:#fbf8fd;display:none}
+.opt.on + .sub-area{display:block}
+.np-list{display:grid;gap:6px;margin-top:10px;max-height:190px;overflow:auto}
+.np{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13.5px;cursor:pointer;text-align:left}
+.np.on{border-color:var(--brand);background:var(--brand-soft)}
+.np small{color:var(--muted);display:block}
+.np .d{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.city-sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.city-sug button{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px}
+.city-sug button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pp-row{display:flex;gap:8px;margin-top:6px}
+.pp-row span{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.parts{display:flex;gap:6px;margin-top:10px}
+.parts button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:700}
+.parts button small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.parts button.on{border-color:var(--brand);background:var(--brand-soft)}
+.extra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px dashed var(--line);font-size:14px}
+.extra:first-of-type{border-top:0}
+.extra small{display:block;color:var(--muted);font-size:12.5px}
+
+aside.sum{position:sticky;top:132px;background:#fff;border-radius:20px;border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}
+aside.sum h3{font-size:20px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+aside.sum h3 a{font:600 13px Manrope;color:var(--brand)}
+.items{display:grid;gap:12px;max-height:300px;overflow:auto}
+.it{display:flex;gap:12px;align-items:center;font-size:13.5px}
+.it img{width:56px;height:70px;object-fit:cover;border-radius:9px}
+.it .q{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;margin-top:6px;width:max-content}
+.it .q button{width:28px;height:28px;color:var(--muted)}
+.it .q span{min-width:20px;text-align:center;font-weight:700;font-size:13px}
+.it .p{margin-left:auto;font-weight:800;white-space:nowrap}
+.promo-in{display:flex;gap:8px;margin:16px 0}
+.promo-in input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;text-transform:uppercase}
+.lines{display:grid;gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.lines div{display:flex;justify-content:space-between}
+.lines .g{color:var(--ok);font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;margin:14px 0 16px;padding-top:14px;border-top:1px solid var(--line)}
+.total b{font-size:28px;font-weight:800}
+.freebar{background:var(--bg);border-radius:12px;padding:12px;font-size:13px;margin-bottom:14px}
+.freebar span{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.freebar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.legal{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.secure{display:flex;justify-content:center;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:10px}
+#place{width:100%;height:58px;font-size:16.5px}
+
+.done{display:none;text-align:center;max-width:560px;margin:40px auto;background:#fff;border-radius:28px;padding:44px 30px;box-shadow:var(--shadow)}
+.done .big{font-size:64px}
+.done h1{font-size:34px;margin:10px 0}
+.done p{color:var(--muted)}
+.track{display:flex;justify-content:space-between;margin:28px 0;position:relative}
+.track::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:3px;background:var(--line)}
+.track div{position:relative;font-size:12px;font-weight:700;color:var(--muted);width:25%}
+.track i{width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;margin:0 auto 6px;font-style:normal}
+.track .on i{background:var(--ok);color:#fff}
+.track .on{color:var(--ink)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+@media (max-width:1000px){.co{grid-template-columns:1fr}aside.sum{position:static;order:-1}}
+@media (max-width:640px){
+  .co h1{font-size:28px}
+  .fields{grid-template-columns:1fr}
+  .panel{padding:18px}
+  .opt{padding:12px}
+  .opt .ic{display:none}
+  .done{padding:32px 18px}
+  .done h1{font-size:26px}
+  .track div{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="crumbs"><a href="home.html">Головна</a>/<a href="#" id="toCart">Кошик</a>/<span style="color:var(--ink)">Оформлення</span></div>
+  <div id="form">
+  <div class="co">
+    <div>
+      <h1 class="serif">Оформлення замовлення</h1>
+      <div class="stepper"><span class="ok"><i>✓</i>Кошик</span>—<span class="on"><i>2</i>Дані та доставка</span>—<span><i>3</i>Готово</span></div>
+
+      <div class="panel">
+        <h2><span class="n">1</span>Контакти</h2>
+        <p class="sub">Без реєстрації. Створимо кабінет автоматично, щоб ви могли відстежити посилку.</p>
+        <div class="fields">
+          <div class="fld full" id="phF"><input id="phone" inputmode="tel" placeholder=" " value="+380 "><label>Телефон</label><span class="ok">✓</span><div class="e">Введіть номер у форматі +380 XX XXX XX XX</div></div>
+          <div class="fld"><input id="nm" placeholder=" " autocomplete="given-name"><label>Ім'я</label></div>
+          <div class="fld"><input placeholder=" " autocomplete="family-name"><label>Прізвище</label></div>
+        </div>
+        <p class="login-hint">Вже купували у нас? <a href="#">Увійдіть за номером</a> — підставимо дані і клубну знижку.</p>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">2</span>Доставка</h2>
+        <p class="sub">Відправляємо сьогодні, якщо оформите до 17:00</p>
+        <div class="fld full"><input id="city" placeholder=" " value="Київ"><label>Місто</label></div>
+        <div class="city-sug" id="cities"></div>
+        <div class="opts" style="margin-top:16px">
+          <label class="opt on"><input type="radio" name="dl" value="np" checked><span class="ic">НП</span><div><b>Нова Пошта — відділення</b><small>Отримаєте завтра, 17 листопада</small></div><div class="r" data-dprice="90">90 ₴</div></label>
+          <div class="sub-area"><div class="fld"><input id="npq" placeholder=" "><label>Номер або адреса відділення</label></div><div class="np-list" id="npList"></div></div>
+          <label class="opt"><input type="radio" name="dl" value="pm"><span class="ic">📦</span><div><b>Поштомат Нової Пошти</b><small>Цілодобово · завтра</small></div><div class="r" data-dprice="80">80 ₴</div></label>
+          <div class="sub-area"><div class="np-list"><button class="np on" type="button"><div>Поштомат №34512<small>вул. Хрещатик, 22 (ТЦ «Метроград»)</small></div><span class="d">350 м</span></button><button class="np" type="button"><div>Поштомат №30871<small>вул. Велика Васильківська, 5</small></div><span class="d">1,1 км</span></button></div></div>
+          <label class="opt"><input type="radio" name="dl" value="cr"><span class="ic"><svg class="i"><use href="#truck"/></svg></span><div><b>Кур'єр Нової Пошти</b><small>17–18 листопада, оберете час</small></div><div class="r" data-dprice="130">130 ₴</div></label>
+          <div class="sub-area"><div class="fields"><div class="fld full"><input placeholder=" "><label>Вулиця, будинок, квартира</label></div></div></div>
+          <label class="opt"><input type="radio" name="dl" value="up"><span class="ic">УП</span><div><b>Укрпошта</b><small>3–5 днів · найдешевше</small></div><div class="r" data-dprice="55">55 ₴</div></label>
+          <div class="sub-area"><div class="fld"><input placeholder=" "><label>Індекс відділення</label></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">3</span>Оплата</h2>
+        <p class="sub">Безпечна оплата. Дані картки не зберігаємо.</p>
+        <div class="opts">
+          <label class="opt on"><input type="radio" name="pay" value="card" checked><span class="ic"><svg class="i"><use href="#card"/></svg></span><div><b>Карткою онлайн</b><small>Visa, Mastercard, Apple Pay, Google Pay</small></div></label>
+          <div class="sub-area"><div class="pp-row"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>Mastercard</span></div></div>
+          <label class="opt"><input type="radio" name="pay" value="parts"><span class="ic"><svg class="i"><use href="#split"/></svg></span><div><b>Оплата частинами</b><small>monobank / ПриватБанк · без переплат</small></div></label>
+          <div class="sub-area"><div class="parts" id="parts"></div></div>
+          <label class="opt"><input type="radio" name="pay" value="cod"><span class="ic"><svg class="i"><use href="#cash"/></svg></span><div><b>При отриманні</b><small>Готівкою або карткою у відділенні · +2% комісії НП</small></div></label>
+          <div class="sub-area"><small style="color:var(--muted)">Для замовлень до 500 ₴ — лише передоплата.</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">4</span>Додатково</h2>
+        <div class="extra"><div>🎁 Подарункова упаковка<small>Крафтовий пакет, стрічка і листівка</small></div><label class="toggle-s"><input type="checkbox" id="gift" style="width:20px;height:20px;accent-color:var(--brand)"> <b style="color:var(--ok)">0 ₴</b></label></div>
+        <div class="extra"><div>📞 Не телефонувати для підтвердження<small>Напишемо у Viber / Telegram</small></div><input type="checkbox" checked style="width:20px;height:20px;accent-color:var(--brand)"></div>
+        <div class="fld full" style="margin-top:8px"><textarea placeholder=" "></textarea><label>Коментар або текст листівки</label></div>
+      </div>
+    </div>
+
+    <aside class="sum">
+      <h3 class="serif">Ваше замовлення <a href="#" id="editCart">Змінити</a></h3>
+      <div class="freebar" id="freebar"></div>
+      <div class="items" id="items"></div>
+      <div class="promo-in"><input id="code" placeholder="Промокод" aria-label="Промокод"><button class="btn btn-ghost btn-sm" id="apply">OK</button></div>
+      <div class="lines" id="lines"></div>
+      <div class="total"><span>До сплати</span><b id="tot">0 ₴</b></div>
+      <button class="btn btn-main" id="place">Підтвердити замовлення</button>
+      <div class="secure"><svg class="i" style="width:16px;height:16px"><use href="#shield"/></svg>Захищена оплата · 14 днів на повернення</div>
+      <p class="legal">Натискаючи кнопку, ви погоджуєтесь з умовами оферти. Спробуйте промокод <b>ПЕРША10</b>.</p>
+    </aside>
+  </div>
+  </div>
+
+  <div class="done" id="done">
+    <div class="big">🎉</div>
+    <h1 class="serif">Дякуємо, <span id="dn">замовлення</span> прийнято!</h1>
+    <p>Замовлення <b>№ 48213</b>. Деталі й ТТН надішлемо у Viber/SMS — зазвичай протягом години.</p>
+    <div class="track"><div class="on"><i>✓</i>Прийнято</div><div><i>2</i>Зібрано</div><div><i>3</i>Відправлено</div><div><i>4</i>Отримано</div></div>
+    <div style="background:var(--brand-soft);border-radius:16px;padding:16px;text-align:left;font-size:14px;margin-bottom:20px"><b>Поки чекаєте посилку 💜</b><br>Подивіться 2-хвилинне відео «Як почати першу мозаїку» і вступайте в наш Telegram-клуб — там лайфхаки і закриті знижки.</div>
+    <a class="btn btn-main" href="home.html">На головну</a>
+  </div>
+</main>
+<canvas id="confetti"></canvas>
+
+<script src="assets/site.js"></script>
+<script>
+mountLayout('');
+if(!CART.length){CART=[{id:'p01',qty:1},{id:'p13',qty:1}];saveCart()}
+let promo=0,dprice=90;
+const parts=[[3,'3 платежі'],[4,'4 платежі'],[6,'6 платежів']];
+function sum(){
+  const sub=cartTotal(),free=sub>=1500,dl=free?0:dprice,disc=Math.round(sub*promo),gift=0,tot=sub-disc+dl;
+  $('#items').innerHTML=CART.map(x=>{const p=byId(x.id);return `<div class="it"><img src="${p.img}" alt=""><div><b>${p.name}</b><br><small style="color:var(--muted)">${sz(p)}</small><div class="q"><button data-d="${x.id}" aria-label="Менше">−</button><span>${x.qty}</span><button data-i="${x.id}" aria-label="Більше">+</button></div></div><span class="p">${fmt(p.price*x.qty)}</span></div>`}).join('')+
+   `<div class="it"><img src="img/lak.webp" alt="" style="object-fit:contain;background:var(--bg)"><div><b>Лак акриловий 20 мл</b><br><small style="color:var(--ok);font-weight:700">Подарунок</small></div><span class="p" style="color:var(--ok)">0 ₴</span></div>`;
+  $('#freebar').innerHTML=free?'🎉 <b>Доставка безкоштовна!</b><span><i style="width:100%"></i></span>':`Додайте ще <b>${fmt(1500-sub)}</b> — і доставка безкоштовна<span><i style="width:${sub/15}%"></i></span>`;
+  $('#lines').innerHTML=`<div><span>Товари (${cartCount()})</span><span>${fmt(sub)}</span></div>${disc?`<div class="g"><span>Промокод −10%</span><span>−${fmt(disc)}</span></div>`:''}<div><span>Доставка</span><span class="${free?'g':''}">${free?'безкоштовно':fmt(dl)}</span></div><div class="g"><span>Подарунок</span><span>лак 🎁</span></div>`;
+  $('#tot').textContent=fmt(tot);
+  $('#parts').innerHTML=parts.map(([n,t],i)=>`<button type="button" class="${i===0?'on':''}">${fmt(Math.ceil(tot/n))}<small>× ${t.split(' ')[0]}</small></button>`).join('');
+  $$('#parts button').forEach(b=>b.onclick=()=>{$$('#parts button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+}
+sum();
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i||b.dataset.d;const it=CART.find(x=>x.id===id);if(b.dataset.i)it.qty++;else{it.qty--;if(!it.qty)CART=CART.filter(x=>x!==it)}saveCart();sum()});
+// radio groups
+$$('.opt').forEach(o=>o.addEventListener('change',()=>{const n=o.querySelector('input').name;$$(`.opt input[name=${n}]`).forEach(i=>i.closest('.opt').classList.toggle('on',i.checked));
+  const d=o.querySelector('[data-dprice]');if(d){dprice=+d.dataset.dprice;sum()}}));
+// cities & branches
+const C=['Київ','Львів','Одеса','Харків','Дніпро','Вінниця'];
+$('#cities').innerHTML=C.map((c,i)=>`<button type="button" class="${i?'':'on'}">${c}</button>`).join('');
+$$('#cities button').forEach(b=>b.onclick=()=>{$('#city').value=b.textContent;$$('#cities button').forEach(x=>x.classList.remove('on'));b.classList.add('on');branches()});
+function branches(){const c=$('#city').value||'Київ';const st=['вул. Хрещатик, 22','просп. Перемоги, 37','вул. Саксаганського, 121','вул. Богдана Хмельницького, 10','вул. Антоновича, 50'];
+  $('#npList').innerHTML=st.map((s,i)=>`<button type="button" class="np ${i?'':'on'}"><div>Відділення №${[1,14,52,3,88][i]} · ${c}<small>${s} · до 30 кг</small></div><span class="d">${['400 м','900 м','1,4 км','2 км','2,6 км'][i]}</span></button>`).join('')}
+branches();
+document.addEventListener('click',e=>{const b=e.target.closest('.np');if(!b)return;$$('.np',b.parentNode).forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+$('#npq').oninput=e=>{const v=e.target.value.toLowerCase();$$('#npList .np').forEach(n=>n.style.display=n.textContent.toLowerCase().includes(v)?'':'none')};
+// phone mask
+$('#phone').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(!d.startsWith('380'))d='380'+d.replace(/^3?8?0?/,'');d=d.slice(0,12);
+  const m=d.slice(3);let out='+380';if(m.length)out+=' '+m.slice(0,2);if(m.length>2)out+=' '+m.slice(2,5);if(m.length>5)out+=' '+m.slice(5,7);if(m.length>7)out+=' '+m.slice(7,9);
+  e.target.value=out;$('#phF').classList.toggle('valid',m.length===9);$('#phF').classList.remove('err')});
+$('#apply').onclick=()=>{if($('#code').value.trim().toUpperCase()==='ПЕРША10'){promo=.1;sum();toast('Промокод застосовано: −10%')}else toast('Такого промокоду немає')};
+$('#toCart').onclick=$('#editCart').onclick=e=>{e.preventDefault();openCart()};
+$('#place').onclick=()=>{
+  if(!$('#phF').classList.contains('valid')){$('#phF').classList.add('err');$('#phone').focus();$('#phone').scrollIntoView({block:'center'});return}
+  $('#dn').textContent=($('#nm').value.trim()||'').length?$('#nm').value.trim()+',':'замовлення';
+  if($('#nm').value.trim())$('#dn').parentNode.innerHTML=`Дякуємо, ${$('#nm').value.trim()}! Замовлення прийнято`;
+  $('#form').style.display='none';$('#done').style.display='block';scrollTo(0,0);CART=[];saveCart();confetti();
+};
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#7a3fa8','#e8b04a','#d16aa0','#2f9e6a','#5aa0e8'];
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:Math.random()*7+4,c:cols[Math.random()*5|0],r:Math.random()*6}));
+  let t=0;(function a(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s);x.restore()});if(++t<160)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})();}
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВсеТак — концепт редизайну</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:#fff}
+.top{background:radial-gradient(1200px 500px at 80% -10%,#efe1fb,transparent),radial-gradient(800px 400px at 0% 0%,#fff1dc,transparent),var(--bg);padding:28px 0 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;color:var(--muted)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.intro h1{font-size:62px;line-height:1.02;margin:12px 0 18px}
+.intro h1 em{font-style:normal;background:linear-gradient(90deg,#7a3fa8,#d16aa0 55%,#e8b04a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:18px;color:#4a4253;max-width:560px}
+.intro .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stack{position:relative;height:420px}
+.stack img{position:absolute;border-radius:16px;box-shadow:0 24px 50px rgba(60,30,90,.18);border:1px solid var(--line);width:78%}
+.stack img:nth-child(1){left:0;top:0;transform:rotate(-3deg)}
+.stack img:nth-child(2){right:0;top:70px;transform:rotate(2deg)}
+.stack img:nth-child(3){left:12%;top:170px;transform:rotate(-1deg)}
+.stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font-size:28px;font-weight:800}
+.stats span{font-size:13px;color:var(--muted)}
+
+.sec{padding:80px 0 0}
+.sec-h{max-width:720px;margin-bottom:30px}
+.sec-h h2{font-size:40px;line-height:1.1;margin:8px 0 10px}
+.sec-h p{color:var(--muted);font-size:16px}
+
+.princ{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr{background:var(--bg);border-radius:22px;padding:24px}
+.pr .e{font-size:30px}
+.pr h3{font-size:18px;margin:12px 0 6px}
+.pr p{font-size:14px;color:var(--muted)}
+
+.page{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.page:first-of-type{border-top:0}
+.cmp{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:800/512;user-select:none;cursor:ew-resize;background:#eee}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.1);transform:translateX(-50%)}
+.cmp .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--brand);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.cmp .tag{position:absolute;top:12px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(30,26,36,.8);color:#fff}
+.cmp .tag.b{left:12px}.cmp .tag.a{right:12px;background:var(--brand)}
+.only{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.page h3{font-size:30px;margin:6px 0 12px}
+.page ul{list-style:none;display:grid;gap:9px;margin:14px 0 22px}
+.page li{font-size:14.5px;padding-left:26px;position:relative;color:#3d3646}
+.page li::before{content:"✦";position:absolute;left:0;color:var(--brand)}
+.page li b{color:var(--ink)}
+
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.b{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.b header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.b h4{font-size:17px}
+.b .fl{font-size:12px;font-weight:700;color:var(--muted)}
+.b p{font-size:13.5px;color:#4a4253}
+.b .take{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:10px;padding:8px 10px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+table.pat{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.pat th{text-align:left;background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:12px 16px}
+.pat td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}
+.pat td:first-child{font-weight:800;color:var(--brand);width:36px}
+.pat td b{display:block}
+.pat td small{color:var(--muted)}
+.pat a{color:var(--brand);font-weight:700;white-space:nowrap}
+
+.anti{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.an{border-radius:18px;padding:22px;background:#fff6f7;border:1px solid #f5d5dc}
+.an h4{font-size:16px;margin-bottom:6px}
+.an p{font-size:13.5px;color:#5b4a50}
+.an .fix{margin-top:10px;font-size:13px;color:var(--ok);font-weight:700}
+
+.wow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.w{border-radius:20px;padding:20px;background:linear-gradient(160deg,#2a1840,#5a2d86);color:#fff;display:flex;flex-direction:column;gap:8px}
+.w .e{font-size:28px}
+.w h4{font-size:16px}
+.w p{font-size:13px;color:#ddd0ec}
+.w a{margin-top:auto;font-size:13px;font-weight:700;color:var(--accent)}
+
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:r}
+.rd{border-radius:20px;padding:22px;border:1px solid var(--line);background:var(--bg);position:relative}
+.rd::before{counter-increment:r;content:"0" counter(r);font:600 34px Fraunces,serif;color:var(--brand);opacity:.35}
+.rd h4{font-size:17px;margin:6px 0}
+.rd p{font-size:13.5px;color:var(--muted)}
+.measure{margin-top:16px;border-radius:20px;padding:22px 26px;background:#eef8f2;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.measure b{font-size:15px}
+.measure span{font-size:13px;color:#3f6b55;background:#fff;border-radius:999px;padding:6px 12px;font-weight:700}
+
+.end{margin:80px 0 0;padding:60px 0;background:var(--ink);color:#fff;text-align:center}
+.end h2{font-size:40px;margin-bottom:12px}
+.end p{color:#cbc3d6;margin-bottom:24px}
+.end .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.end .btn-ghost{background:transparent;color:#fff;border-color:#4a4256}
+
+@media (max-width:1000px){
+  .intro{grid-template-columns:1fr}
+  .stack{height:320px}
+  .princ{grid-template-columns:1fr 1fr}
+  .page{grid-template-columns:1fr;gap:20px}
+  .bench,.anti{grid-template-columns:1fr 1fr}
+  .wow{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .intro{margin-top:30px}
+  .intro h1{font-size:40px}
+  .intro p{font-size:16px}
+  .stack{height:230px}
+  .stats{gap:22px}
+  .sec{padding-top:56px}
+  .sec-h h2{font-size:30px}
+  .princ,.bench,.anti,.wow,.road{grid-template-columns:1fr}
+  .page h3{font-size:25px}
+  .pat td:nth-child(3){display:none}
+  .pat th:nth-child(3){display:none}
+  .pat td{padding:12px}
+  .end h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="topbar"><span class="logo"><span class="mark">В</span><span>ВсеТак</span></span><span class="pill">Концепт редизайну · листопад 2026</span></div>
+    <div class="intro">
+      <div>
+        <span class="eyebrow">Пропозиція для vsetak.com.ua</span>
+        <h1 class="serif">Сайт, з якого <em>хочеться</em> почати творити</h1>
+        <p>Клікабельний прототип чотирьох ключових сторінок: головна, каталог, картка товару й оформлення замовлення. Ідеї взяті з найкращих нішевих магазинів світу та України і адаптовані під ВсеТак.</p>
+        <div class="ctas"><a class="btn btn-main" href="home.html">Відкрити прототип →</a><a class="btn btn-ghost" href="#research">Що ми дослідили</a></div>
+        <div class="stats"><div><b>4</b><span>сторінки, все клікається</span></div><div><b>9</b><span>магазинів проаналізовано</span></div><div><b>12</b><span>патернів впроваджено</span></div><div><b>2</b><span>версії: ПК і смартфон</span></div></div>
+      </div>
+      <div class="stack"><img src="assets/shots/after-catalog.jpg" alt=""><img src="assets/shots/after-product.jpg" alt=""><img src="assets/shots/after-home.jpg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Принципи</span><h2 class="serif">Чотири ідеї, на яких тримається редизайн</h2><p>Головна мета — щоб людина, яка вперше чує про алмазну мозаїку, за хвилину зрозуміла, що це, обрала набір і спокійно оформила замовлення.</p></div>
+    <div class="princ">
+      <div class="pr"><div class="e">🌱</div><h3>Зрозуміло новачку</h3><p>«Як це працює» в 3 кроки, складність і час на кожному товарі, підбір за 30 секунд.</p></div>
+      <div class="pr"><div class="e">⚡</div><h3>Менше кроків</h3><p>Покупка з каталогу в один клік, швидкий перегляд, оформлення на одній сторінці без реєстрації.</p></div>
+      <div class="pr"><div class="e">🤝</div><h3>Довіра</h3><p>Відгуки з фото, дата доставки, оплата при отриманні і частинами — поруч із кнопкою «Купити».</p></div>
+      <div class="pr"><div class="e">✨</div><h3>Емоція</h3><p>Жива мозаїка на першому екрані, примірка на стіні, сезонні колекції — сайт продає хобі, а не товар.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pages">
+    <div class="sec-h"><span class="eyebrow">Було → стало</span><h2 class="serif">Чотири основні сторінки</h2><p>Тягніть повзунок на зображеннях, щоб порівняти. Під кожною — посилання на живий прототип.</p></div>
+
+    <div class="page">
+      <div class="cmp"><img src="assets/shots/before-home.jpg" alt="Зараз"><img class="after" src="assets/shots/after-home.jpg" alt="Концепт"><span class="tag b">Зараз</span><span class="tag a">Концепт</span><span class="handle"></span></div>
+      <div><span class="eyebrow">01 · Головна</span><h3 class="serif">Перший екран пояснює хобі</h3>
+        <ul><li><b>Жива мозаїка:</b> картина на очах збирається зі страз — і її можна «викласти» мишкою або пальцем</li><li><b>Квіз «Підібрати набір»</b> — 3 запитання, готова добірка</li><li><b>«Як це працює»</b> у 3 кроки і склад набору</li><li><b>Примірка розміру</b> над диваном з часом виконання</li><li>Тематики-плитки, хіти, сезонна колекція з відліком до Миколая, роботи покупців</li></ul>
+        <a class="btn btn-main btn-sm" href="home.html">Відкрити головну →</a></div>
+    </div>
+    <div class="page">
+      <div class="cmp"><img src="assets/shots/before-catalog.jpg" alt="Зараз"><img class="after" src="assets/shots/after-catalog.jpg" alt="Концепт"><span class="tag b">Зараз</span><span class="tag a">Концепт</span><span class="handle"></span></div>
+      <div><span class="eyebrow">02 · Каталог</span><h3 class="serif">Фільтри людською мовою</h3>
+        <ul><li><b>Розмір діапазонами</b> «Міні / Середні / Великі» замість сотні значень</li><li><b>«Скільки часу»</b> і перемикач <b>«Для початківців»</b></li><li>Тематики-чипи над товарами, активні фільтри з хрестиком</li><li>Швидкий перегляд і «в кошик» прямо з картки</li><li>На смартфоні фільтри відкриваються знизу шторкою</li></ul>
+        <a class="btn btn-main btn-sm" href="catalog.html">Відкрити каталог →</a></div>
+    </div>
+    <div class="page">
+      <div class="cmp"><img src="assets/shots/before-product.jpg" alt="Зараз"><img class="after" src="assets/shots/after-product.jpg" alt="Концепт"><span class="tag b">Зараз</span><span class="tag a">Концепт</span><span class="handle"></span></div>
+      <div><span class="eyebrow">03 · Картка товару</span><h3 class="serif">Усі відповіді — до кнопки «Купити»</h3>
+        <ul><li>Плашки: розмір, кольори, стрази, <b>складність і час роботи</b></li><li>Галерея з вкладками «Картина / В інтер'єрі / Що в коробці»</li><li><b>Чипи-питання</b>: «Чи вистачить страз?», «Коли доставка?»</li><li>Дата доставки, оплата частинами, подарунок і допродаж органайзера однією галочкою</li><li>«Купують разом» зі знижкою, відгуки з фото, FAQ</li></ul>
+        <a class="btn btn-main btn-sm" href="product.html">Відкрити товар →</a></div>
+    </div>
+    <div class="page">
+      <div class="only"><img src="assets/shots/after-checkout.jpg" alt="Оформлення замовлення"></div>
+      <div><span class="eyebrow">04 · Оформлення</span><h3 class="serif">Одна сторінка, без реєстрації</h3>
+        <ul><li>Телефон першим полем з маскою і перевіркою</li><li><b>Нова Пошта:</b> відділення, поштомат, кур'єр — з датою і пошуком відділення</li><li>Картка, Apple/Google Pay, <b>оплата частинами</b> з розрахунком платежу, післяплата</li><li>Прогрес до безкоштовної доставки, промокод, подарункова упаковка</li><li>Екран «Дякуємо» зі статусом замовлення</li></ul>
+        <a class="btn btn-main btn-sm" href="checkout.html">Відкрити оформлення →</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="research">
+    <div class="sec-h"><span class="eyebrow">Дослідження</span><h2 class="serif">На кого ми дивилися</h2><p>Ми вручну пройшли сайти лідерів ніші за кордоном і в Україні та взяли тільки те, що допомагає покупцеві, який прийшов уперше.</p></div>
+    <div class="bench">
+      <div class="b"><header><h4>Diamond Art Club</h4><span class="fl">🇺🇸 лідер ніші</span></header><p>Кнопка «Find my first project» на першому екрані, квіз, «How it works» у 3 кроки, у картці — кількість страз, складність і час з відгуків.</p><div class="take">→ квіз, 3 кроки, складність і час</div></div>
+      <div class="b"><header><h4>Winnie's Picks</h4><span class="fl">🇺🇸 картини за номерами</span></header><p>Набори розділені за складністю, у відгуках — шкала «скільки годин», допродаж пензлів однією галочкою.</p><div class="take">→ фільтр «Скільки часу», допродаж галочкою</div></div>
+      <div class="b"><header><h4>Hobbycraft</h4><span class="fl">🇬🇧 хобі-ритейл</span></header><p>Розділи «Beginner Ideas», «Get Started In», ідеї проєктів на головній, поріг безкоштовної доставки в промо-рядку.</p><div class="take">→ «Для початківців», промо-рядок</div></div>
+      <div class="b"><header><h4>Rozetka</h4><span class="fl">🇺🇦 маркетплейс</span></header><p>Готові питання-чипи в картці, оплата частинами, Apple/Google Pay, строки доставки по кожному способу.</p><div class="take">→ чипи-питання, дата доставки</div></div>
+      <div class="b"><header><h4>Prom.ua</h4><span class="fl">🇺🇦 маркетплейс</span></header><p>Фільтри «Оплата частинами», «Є фото/відео» у відгуках, рівень складності.</p><div class="take">→ відгуки з фото, частинами</div></div>
+      <div class="b"><header><h4>Kasta</h4><span class="fl">🇺🇦 fashion-маркетплейс</span></header><p>Акції за розкладом, «Товар дня» з таймером, «Скоро закінчуються», програма лояльності.</p><div class="take">→ сезонна колекція з відліком</div></div>
+      <div class="b"><header><h4>Ідейка</h4><span class="fl">🇺🇦 виробник наборів</span></header><p>Фільтри за кількістю кольорів і формою страз, лак допродається галочкою біля ціни, доставка й оплата прямо в картці.</p><div class="take">→ блок доставки в картці</div></div>
+      <div class="b"><header><h4>Brushme</h4><span class="fl">🇺🇦 картини за номерами</span></header><p>Категорія «Для початківців», гайд «як почати» в 4 кроки, сторінка робіт клієнтів, клубна ціна.</p><div class="take">→ роботи покупців, клуб</div></div>
+      <div class="b"><header><h4>MAKEUP</h4><span class="fl">🇺🇦 D2C-магазин</span></header><p>Безкоштовна доставка в топ-рядку, подарунки за приводом і отримувачем, електронні сертифікати.</p><div class="take">→ подарунковий сценарій</div></div>
+    </div>
+    <p class="note">Etsy, Michaels і Yakaboo блокують автоматичний перегляд, тому в аналіз не потрапили. Оформлення замовлення в конкурентів не проходили до кінця — способи оплати й доставки взяті з карток товарів.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Що взяли</span><h2 class="serif">12 патернів — і де вони в прототипі</h2><p>Відсортовано за користю для покупця, який зайшов уперше.</p></div>
+    <table class="pat">
+      <thead><tr><th>#</th><th>Патерн</th><th>Звідки</th><th>Де подивитися</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Підбір набору за 3 запитання</b><small>Для кого, досвід, скільки часу — і готова добірка</small></td><td>Diamond Art Club</td><td><a href="home.html#quiz">Головна →</a></td></tr>
+        <tr><td>2</td><td><b>«Як це працює» в 3 кроки</b><small>Знайди номер → візьми стразу → милуйся</small></td><td>DAC, Brushme</td><td><a href="home.html">Головна →</a></td></tr>
+        <tr><td>3</td><td><b>Плашки характеристик + шкала складності</b><small>Розмір, кольори, стрази, «Легко / Середньо / Складно»</small></td><td>DAC, Winnie's</td><td><a href="product.html">Товар →</a></td></tr>
+        <tr><td>4</td><td><b>«Скільки часу займе»</b><small>На картці товару і як фільтр у каталозі</small></td><td>DAC, Winnie's</td><td><a href="catalog.html">Каталог →</a></td></tr>
+        <tr><td>5</td><td><b>Розміри діапазонами + примірка на стіні</b><small>Міні / Середні / Великі замість 140 значень</small></td><td>DAC (на противагу Rozetka)</td><td><a href="home.html#sizes">Головна →</a></td></tr>
+        <tr><td>6</td><td><b>Галерея з вкладками</b><small>Картина / В інтер'єрі / Що в коробці / Процес</small></td><td>DAC</td><td><a href="product.html">Товар →</a></td></tr>
+        <tr><td>7</td><td><b>Доставка й оплата поруч із ціною</b><small>Дата отримання, частинами, післяплата</small></td><td>Rozetka, Ідейка</td><td><a href="product.html">Товар →</a></td></tr>
+        <tr><td>8</td><td><b>Готові питання-чипи біля кнопки</b><small>«Чи вистачить страз?», «Коли доставка?»</small></td><td>Rozetka</td><td><a href="product.html">Товар →</a></td></tr>
+        <tr><td>9</td><td><b>Роботи покупців і відгуки з фото</b><small>Хештег #vsetak_art зі знижкою за публікацію</small></td><td>DAC, Prom, Brushme</td><td><a href="home.html">Головна →</a></td></tr>
+        <tr><td>10</td><td><b>Допродаж однією галочкою</b><small>Органайзер біля ціни + «Купують разом» −10%</small></td><td>Ідейка, Winnie's</td><td><a href="product.html">Товар →</a></td></tr>
+        <tr><td>11</td><td><b>Подарунковий сценарій</b><small>Квіз «мамі / дитині», упаковка, листівка, сертифікати</small></td><td>DAC, MAKEUP</td><td><a href="checkout.html">Оформлення →</a></td></tr>
+        <tr><td>12</td><td><b>Оформлення на одній сторінці</b><small>Без реєстрації, Нова Пошта з пошуком відділення</small></td><td>Rozetka, Ідейка</td><td><a href="checkout.html">Оформлення →</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Чого уникаємо</span><h2 class="serif">Типові помилки українських магазинів</h2></div>
+    <div class="anti">
+      <div class="an"><h4>Перевантажені фільтри</h4><p>140+ значень розміру, 60+ тем з емодзі і дублями — новачок губиться.</p><div class="fix">✓ У нас: 5–7 фільтрів зрозумілими діапазонами</div></div>
+      <div class="an"><h4>Ціновий шум і попапи</h4><p>Три ціни на картці, «від X ₴/міс» на кожній плитці, два вікна підряд при вході.</p><div class="fix">✓ У нас: одна ціна, один ненав'язливий оффер</div></div>
+      <div class="an"><h4>Порожні поля і закриті відгуки</h4><p>Поле «Складність» без значення, відгуки тільки після входу.</p><div class="fix">✓ У нас: складність і час у кожного товару</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Фішки ВсеТак</span><h2 class="serif">Те, чого немає в конкурентів</h2><p>Креативні елементи, які роблять сайт впізнаваним і дають привід поділитися.</p></div>
+    <div class="wow">
+      <div class="w"><div class="e">💎</div><h4>Жива мозаїка</h4><p>Картина збирається зі страз на першому екрані, а відвідувач може «викласти» її сам.</p><a href="home.html">Спробувати →</a></div>
+      <div class="w"><div class="e">🛋️</div><h4>Примірка на стіні</h4><p>Розмір картини над диваном і скільки годин займе робота.</p><a href="home.html#sizes">Спробувати →</a></div>
+      <div class="w"><div class="e">🎯</div><h4>Підбір за 30 секунд</h4><p>Три тапи — і добірка під досвід, час і отримувача.</p><a href="home.html#quiz">Спробувати →</a></div>
+      <div class="w"><div class="e">❄️</div><h4>Сезонні колекції</h4><p>Сніг, відлік до Миколая, дедлайн доставки до свята.</p><a href="home.html">Подивитися →</a></div>
+      <div class="w"><div class="e">💬</div><h4>Клуб у Telegram</h4><p>Новинки раніше за всіх, лайфхаки, конкурси робіт. Канал у магазину вже є.</p><a href="home.html">Подивитися →</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Що далі</span><h2 class="serif">Як це може стати реальним сайтом</h2></div>
+    <div class="road">
+      <div class="rd"><h4>Дизайн-система</h4><p>Кольори, шрифти, компоненти, мобільна версія всіх шаблонів. Новий логотип — за бажанням.</p></div>
+      <div class="rd"><h4>Структура і дані</h4><p>Заповнити для кожного товару складність, час, кількість кольорів і страз — це основа для фільтрів і квізу.</p></div>
+      <div class="rd"><h4>Розробка</h4><p>Перенос на поточну платформу або нову, інтеграції: Нова Пошта, оплата частинами, Apple/Google Pay.</p></div>
+      <div class="rd"><h4>Контент</h4><p>Фото «в інтер'єрі» і «що в коробці», коротке відео процесу, збір робіт покупців.</p></div>
+    </div>
+    <div class="measure"><b>Як зрозуміємо, що спрацювало:</b><span>конверсія в замовлення</span><span>середній чек</span><span>частка покупок з мобільного</span><span>відмови на першому екрані</span><span>повторні покупки</span></div>
+    <p class="note">Прототип показує напрям. Рейтинги, кількість відгуків, окремі ціни та роботи покупців у ньому — демонстраційні; фото товарів і ціни основних наборів взяті з поточного сайту.</p>
+  </section>
+</main>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="serif">Подивіться прототип самі</h2>
+    <p>Усе клікається: фільтри, квіз, кошик, оформлення. Найкраще — відкрити ще й на телефоні.</p>
+    <div class="links"><a class="btn btn-light" href="home.html">Головна</a><a class="btn btn-ghost" href="catalog.html">Каталог</a><a class="btn btn-ghost" href="product.html">Товар</a><a class="btn btn-ghost" href="checkout.html">Оформлення</a></div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.cmp').forEach(c=>{
+  let drag=false;
+  const set=e=>{const r=c.getBoundingClientRect();const x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100;c.style.setProperty('--x',Math.max(0,Math.min(100,x))+'%')};
+  c.addEventListener('mousedown',e=>{drag=true;set(e)});addEventListener('mouseup',()=>drag=false);
+  c.addEventListener('mousemove',e=>{if(drag)set(e)});
+  c.addEventListener('touchstart',set,{passive:true});c.addEventListener('touchmove',set,{passive:true});
+  c.addEventListener('click',set);
+});
+</script>
+</body>
+</html>

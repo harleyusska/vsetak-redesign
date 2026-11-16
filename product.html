@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна казка — ВсеТак (концепт)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f4; --surface:#ffffff; --surface-2:#f3eef8; --ink:#1e1a24; --muted:#6d6577; --line:#ebe5ef;
+  --brand:#7a3fa8; --brand-ink:#5b2b82; --brand-soft:#efe5f7; --accent:#e8b04a; --ok:#2f9e6a; --sale:#d9455f;
+  --r:18px; --r-sm:12px; --shadow:0 1px 2px rgba(30,20,40,.04),0 8px 28px rgba(60,30,90,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* concept ribbon */
+.concept{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 16px;letter-spacing:.02em}
+.concept b{color:var(--accent)}
+
+/* promo bar */
+.promo{background:var(--brand-soft);color:var(--brand-ink);font-size:13px;font-weight:600}
+.promo .wrap{display:flex;gap:28px;justify-content:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.promo span{display:flex;align-items:center;gap:7px}
+.promo svg.i{width:16px;height:16px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#9b5fcf,#6a2f99);display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-size:19px}
+.catbtn{display:flex;align-items:center;gap:8px;background:var(--brand);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;height:46px;transition:border-color .2s}
+.search:focus-within{border-color:var(--brand)}
+.search{min-width:0}
+.search input{flex:1;min-width:0;width:100%;border:0;background:none;font:inherit;outline:none;color:var(--ink)}
+.search kbd{font:600 11px Manrope;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.hicons{display:flex;gap:4px}
+.hicon{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);padding:6px 10px;border-radius:10px}
+.hicon:hover{background:var(--bg);color:var(--ink)}
+.hicon .badge{position:absolute;top:1px;right:8px;background:var(--sale);color:#fff;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.hicon .badge.on{transform:scale(1)}
+.nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted);height:44px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--brand)}
+.nav .hot{color:var(--sale)}
+
+/* breadcrumbs */
+.crumbs{font-size:13px;color:var(--muted);padding:20px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--brand)}
+
+/* product grid */
+.pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start}
+.gallery{display:grid;grid-template-columns:76px 1fr;gap:14px;position:sticky;top:130px}
+.thumbs{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow:auto;scrollbar-width:none}
+.thumbs button{width:76px;height:94px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#fff;flex:none;transition:border-color .2s}
+.thumbs button.on{border-color:var(--brand)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;aspect-ratio:4/5;box-shadow:var(--shadow);cursor:zoom-in}
+.stage img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease,opacity .25s}
+.stage.zoom img{transform:scale(2)}
+.tags{position:absolute;top:16px;left:16px;display:flex;gap:8px;z-index:2}
+.tag{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tag.new{background:var(--ok);color:#fff}
+.tag.xmas{background:#c2324b;color:#fff}
+.stage .fav{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:2;transition:transform .2s}
+.stage .fav:hover{transform:scale(1.08)}
+.stage .fav.on svg{fill:var(--sale);stroke:var(--sale)}
+.stage .hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;background:rgba(30,26,36,.72);color:#fff;padding:6px 12px;border-radius:999px;display:flex;gap:6px;align-items:center;pointer-events:none}
+.stage .hint svg{width:14px;height:14px}
+.dots{display:none}
+
+/* info */
+.brandrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.brandrow .b{font-weight:700;color:var(--brand)}
+h1{font-size:34px;line-height:1.15;margin:10px 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;color:var(--muted)}
+.stars{display:flex;gap:1px;color:var(--accent)}
+.stars svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.meta a{text-decoration:underline;text-underline-offset:3px}
+.meta .sku{font-variant-numeric:tabular-nums}
+.copy{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.copy svg{width:14px;height:14px}
+
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.quick div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.quick small{display:block;font-size:11.5px;color:var(--muted)}
+.quick b{font-size:14.5px}
+
+.opt{margin:20px 0}
+.opt-h{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:10px}
+.opt-h b{font-weight:700}
+.opt-h a{color:var(--brand);font-weight:600}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;text-align:left;transition:all .15s;min-width:140px}
+.chip small{display:block;color:var(--muted);font-size:12px}
+.chip:hover{border-color:#cdb6e2}
+.chip.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.chip.dis{opacity:.45;text-decoration:line-through}
+
+.buybox{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin-top:8px}
+.price-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.price{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.price small{font-size:20px;font-weight:700}
+.club{display:flex;align-items:center;gap:8px;font-size:13px;background:#fff6e4;color:#8a5a00;border-radius:10px;padding:7px 11px;font-weight:600}
+.stock{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ok);font-weight:700;margin:14px 0 18px}
+.stock i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,158,106,.15)}
+.stock span{color:var(--muted);font-weight:500}
+.actions{display:grid;grid-template-columns:auto 1fr auto;gap:10px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;height:56px}
+.qty button{width:42px;height:100%;font-size:20px;color:var(--muted)}
+.qty output{width:28px;text-align:center;font-weight:700}
+.btn{height:56px;border-radius:14px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--brand);color:#fff}
+.btn-main:hover{background:var(--brand-ink)}
+.btn-main.added{background:var(--ok)}
+.btn-ghost{border:1.5px solid var(--line);padding:0 18px;font-size:14.5px}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.pay-later{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.pay-later b{color:var(--ink)}
+.pp{display:flex;gap:6px}
+.pp span{font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;background:var(--bg);border:1px solid var(--line)}
+
+.gift{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px;border-radius:14px;background:linear-gradient(90deg,#fdf1f4,#f6effc);border:1px dashed #e3b9cc}
+.gift img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.gift small{color:var(--muted);font-size:12.5px}
+.gift b{font-size:14px}
+.gift s{color:var(--muted);font-size:12.5px;margin-left:6px}
+
+.deliv{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.deliv-row{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.deliv-row .ic{width:38px;height:38px;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--brand);flex:none}
+.deliv-row small{display:block;color:var(--muted);font-size:12.5px}
+.deliv-row .city{color:var(--brand);font-weight:700;border-bottom:1px dashed}
+.deliv-row .when{color:var(--ok);font-weight:700}
+
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.trust div{display:flex;gap:9px;align-items:center;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.trust svg{color:var(--brand)}
+
+/* sections */
+section.blk{margin-top:72px}
+.blk-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.blk-h h2{font-size:28px}
+.blk-h p{color:var(--muted);font-size:14px;margin-top:4px}
+.blk-h a{color:var(--brand);font-weight:700;font-size:14px;white-space:nowrap}
+
+/* bundle */
+.bundle{display:grid;grid-template-columns:1fr 320px;gap:24px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:24px}
+.bundle-items{display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none}
+.bitem{flex:0 0 180px;border:1.5px solid var(--line);border-radius:14px;padding:12px;position:relative;transition:all .2s;background:#fff}
+.bitem.off{opacity:.45}
+.bitem img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fff}
+.bitem p{font-size:12.5px;line-height:1.35;margin:8px 0 6px;height:52px;overflow:hidden}
+.bitem b{font-size:15px}
+.bitem .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.bitem.on .ck{background:var(--brand);border-color:var(--brand);color:#fff}
+.bitem .ck svg{width:14px;height:14px;stroke-width:3}
+.plus{font-size:22px;color:var(--muted);flex:none}
+.bsum{background:var(--surface-2);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.bsum .old{color:var(--muted);text-decoration:line-through}
+.bsum .new{font-size:30px;font-weight:800}
+.bsum .save{color:var(--ok);font-weight:700;font-size:14px}
+.bsum .btn{margin-top:10px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto;scrollbar-width:none;position:sticky;top:116px;background:var(--bg);z-index:5}
+.tab{padding:14px 18px;font-weight:700;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-color:var(--brand)}
+.tab sup{font-size:11px;color:var(--brand);margin-left:3px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.about h3{font-size:22px;margin-bottom:12px}
+.about p{color:#3d3646;margin-bottom:14px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.kit div{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;font-weight:600}
+.kit svg{color:var(--brand)}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:8px}
+.steps li{list-style:none;display:flex;gap:14px;font-size:14px;color:#3d3646}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:13px}
+.inroom{border-radius:var(--r);overflow:hidden;position:relative}
+.inroom img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.inroom figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600}
+
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:40px}
+.specs div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.specs dt{color:var(--muted)}
+.specs dd{font-weight:600;text-align:right}
+.specs dd a{color:var(--brand)}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:300px 1fr;gap:40px}
+.rv-sum{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;align-self:start}
+.rv-sum .big{font-size:52px;font-weight:800;line-height:1}
+.bars{display:grid;gap:6px;margin:18px 0}
+.bars div{display:grid;grid-template-columns:14px 1fr 28px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.bars span{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bars span i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.rv-list{display:grid;gap:16px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.rcard header{position:static;background:none;backdrop-filter:none;border:0;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.rcard .who b{display:block;font-size:14.5px}
+.rcard .who small{color:var(--muted);font-size:12.5px}
+.rcard .ok{margin-left:auto;font-size:12px;color:var(--ok);font-weight:700;display:flex;gap:5px;align-items:center}
+.rcard .ok svg{width:14px;height:14px}
+.rcard p{font-size:14.5px;color:#3d3646}
+.rphotos{display:flex;gap:8px;margin-top:12px}
+.rphotos img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+.rfoot{display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.rfoot button{display:flex;gap:5px;align-items:center}
+.rfoot svg{width:15px;height:15px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--brand);line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:#3d3646;font-size:14.5px}
+
+/* product cards */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*16px)/6);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.card{scroll-snap-align:start;background:var(--surface);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .ph{aspect-ratio:1;background:#fff;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph .f{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.card .ph .f svg{width:16px;height:16px}
+.card .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nm{font-size:13px;line-height:1.35;height:35px;overflow:hidden}
+.card .rt{font-size:12px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.card .rt svg{width:13px;height:13px;fill:var(--accent);stroke:none}
+.card .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.card .pr b{font-size:17px}
+.card .add{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.card .add:hover{background:var(--brand);color:#fff}
+.card .add svg{width:18px;height:18px}
+
+/* footer */
+footer{margin-top:90px;background:#1e1a24;color:#cbc3d6;padding:56px 0 30px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:#fff}
+.sub{display:flex;gap:8px;margin-top:12px}
+.sub input{flex:1;height:46px;border-radius:12px;border:1px solid #3b3445;background:#2a2431;color:#fff;padding:0 14px;font:inherit}
+.sub button{background:var(--accent);color:#1e1a24;font-weight:800;border-radius:12px;padding:0 16px}
+.fbot{border-top:1px solid #3b3445;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8d849b}
+
+/* mobile sticky buy */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.06);transform:translateY(100%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar .p{font-weight:800;font-size:20px;line-height:1.1}
+.mbar small{display:block;font-size:11.5px;color:var(--ok);font-weight:700}
+.mbar .btn{flex:1;height:50px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,14,28,.4);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}
+.db{padding:20px 22px;flex:1;overflow:auto}
+.ditem{display:flex;gap:14px;align-items:center}
+.ditem img{width:72px;height:90px;object-fit:cover;border-radius:10px}
+.ditem b{display:block}
+.ditem small{color:var(--muted)}
+.progress{background:var(--bg);border-radius:14px;padding:14px;margin-top:20px;font-size:13.5px}
+.progress span{display:block;height:7px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.progress span i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .5s}
+.df{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.df .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all .3s;z-index:70;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.gtabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.gtabs button{white-space:nowrap;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted)}
+.gtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quick{grid-template-columns:repeat(3,1fr)}
+.lvl{display:flex;align-items:center;gap:3px}
+.lvl i{width:8px;height:14px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--brand)}
+.lvl i:nth-child(3){margin-right:4px}
+.ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.ask button{border:1px solid #dccbea;background:#fbf8fd;color:var(--brand-ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px}
+.ask button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ans{display:none;background:#fff;border-left:3px solid var(--brand);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.ans.on{display:block}
+.upsell{display:flex;gap:12px;align-items:center;border:1.5px dashed #dccbea;border-radius:14px;padding:10px 12px;margin-bottom:14px;cursor:pointer;transition:all .15s}
+.upsell:has(input:checked){border-style:solid;border-color:var(--brand);background:#fbf8fd}
+.upsell input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.upsell img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff}
+.upsell small{display:block;color:var(--muted);font-size:12px}
+.upsell .up-p{margin-left:auto;white-space:nowrap}
+/* responsive */
+@media (max-width:1100px){
+  .rail{grid-auto-columns:calc((100% - 3*16px)/4)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:auto 1fr}
+  .actions .btn-ghost{grid-column:1/-1}
+}
+.btn span{white-space:nowrap}
+@media (max-width:900px){
+  .pdp{grid-template-columns:minmax(0,1fr);gap:24px}
+  .gallery{position:static;grid-template-columns:minmax(0,1fr)}
+  .thumbs{display:none}
+  .stage{border-radius:0;margin:0 -24px;aspect-ratio:auto;box-shadow:none;cursor:default}
+  .stage .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stage .track img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:contain;background:#fff}
+  .stage .hint{display:none}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#d8cfe0;transition:all .2s}
+  .dots i.on{width:18px;background:var(--brand)}
+  .about,.rv,.bundle{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr}
+  .mbar{display:flex}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .stage{margin:0 -16px}
+  .hdr{height:64px;gap:10px}
+  .tabs{top:108px}
+  .catbtn span,.hicon small,.search kbd,.hicon.hide-m{display:none}
+  .catbtn{padding:11px}
+  .logo .t{display:none}
+  .promo .wrap{gap:14px;font-size:12px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+  .promo span{white-space:nowrap}
+  h1{font-size:26px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .chip{min-width:0;flex:1}
+  .buybox{padding:18px;margin:0 -4px}
+  .price{font-size:32px}
+  .actions{grid-template-columns:auto 1fr}
+  .actions .btn-ghost{grid-column:1/-1}
+  .trust{grid-template-columns:1fr}
+  .kit{grid-template-columns:1fr}
+  .rail{grid-auto-columns:calc((100% - 16px)/2.2)}
+  .blk-h h2{font-size:23px}
+  section.blk{margin-top:52px}
+  .fgrid{grid-template-columns:1fr}
+  .bitem{flex-basis:150px}
+  footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.6 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.3 4.3 6.3C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17.5" cy="20.5" r="1.2"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9S10.5 4 8 4.5 7 9 12 9zm0 0s1.5-5 4-4.5S17 9 12 9z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="like" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.8 1.3 2.5 3L13 9h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div class="concept">Концепт редизайну ВсеТак · <b>демо</b> · рейтинги, відгуки й окремі ціни — приклад <a href="index.html" style="text-decoration:underline;margin-left:8px">← до презентації</a></div>
+
+<div class="promo"><div class="wrap">
+  <span><svg class="i"><use href="#truck"/></svg>Безкоштовна доставка від 1500 грн</span>
+  <span><svg class="i"><use href="#gift"/></svg>Лак у подарунок до кожного набору</span>
+  <span><svg class="i"><use href="#return"/></svg>Обмін і повернення 14 днів</span>
+</div></div>
+
+<header>
+  <div class="wrap hdr">
+    <a class="logo" href="home.html"><span class="mark">В</span><span class="t">ВсеТак</span></a>
+    <a class="catbtn" href="catalog.html"><svg class="i"><use href="#menu"/></svg><span>Каталог</span></a>
+    <label class="search"><svg class="i" style="color:var(--muted)"><use href="#search"/></svg><input placeholder="Алмазна мозаїка, органайзер, сюжет…"><kbd>/</kbd></label>
+    <nav class="hicons">
+      <a class="hicon hide-m" href="#"><svg class="i"><use href="#user"/></svg><small>Увійти</small></a>
+      <a class="hicon" href="#" id="favTop"><svg class="i"><use href="#heart"/></svg><small>Бажане</small><span class="badge" id="favBadge">1</span></a>
+      <button class="hicon" id="cartTop"><svg class="i"><use href="#cart"/></svg><small>Кошик</small><span class="badge" id="cartBadge">0</span></button>
+    </nav>
+  </div>
+  <div class="wrap nav">
+    <a href="catalog.html" class="on">Алмазна мозаїка</a><a href="catalog.html?type=pbn">Картини за номерами</a><a href="#">Органайзери та інструменти</a><a href="#">Рамки і підрамники</a><a href="#">Вишивка</a><a href="#">Набори для дітей</a><a href="catalog.html?theme=Новорічні" class="hot">Новорічні сюжети ❄</a><a href="#">Знижки</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="home.html">Головна</a>/<a href="catalog.html">Алмазна мозаїка</a>/<a href="catalog.html?theme=Новорічні">Новорічні</a>/<span style="color:var(--ink)">Різдвяна казка 40×50</span></div>
+
+  <div class="pdp">
+    <!-- GALLERY -->
+    <div>
+      <div class="gallery">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage" id="stage">
+          <div class="tags"><span class="tag new">Новинка</span><span class="tag xmas">Новорічна колекція</span></div>
+          <button class="fav on" id="fav" aria-label="В обране"><svg class="i"><use href="#heart"/></svg></button>
+          <div class="track" id="track"><img id="main" src="img/g1.webp" alt="Алмазна мозаїка Різдвяна казка"></div>
+          <div class="hint"><svg class="i"><use href="#zoom"/></svg>Наведіть, щоб збільшити</div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="gtabs" id="gtabs"><button class="on" data-g="all">Усі фото · 9</button><button data-g="art">Картина</button><button data-g="room">В інтер'єрі</button><button data-g="kit">Що в коробці</button><button data-g="proc">Процес</button></div>
+    </div>
+
+    <!-- INFO -->
+    <div>
+      <div class="brandrow"><span class="b">Color Art</span>·<span>Зроблено в Україні 🇺🇦</span></div>
+      <h1 class="serif">Алмазна мозаїка «Різдвяна казка» 40×50 см</h1>
+      <div class="meta">
+        <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+        <b style="color:var(--ink)">4.9</b><a href="#reviews">28 відгуків</a>
+        <span>·</span><span>Купили 140+ разів</span>
+        <span>·</span><button class="copy sku" id="sku">Арт. R-SP084 <svg class="i"><use href="#copy"/></svg></button>
+      </div>
+
+      <div class="quick">
+        <div><small>Розмір</small><b>40×50 см</b></div>
+        <div><small>Кольорів</small><b>32</b></div>
+        <div><small>Стрази</small><b>Квадратні</b></div>
+        <div><small>Складність</small><b class="lvl"><i class="on"></i><i class="on"></i><i></i> Середня</b></div>
+        <div><small>Час роботи</small><b>≈ 35 год</b></div>
+        <div><small>Закладка</small><b>Повна</b></div>
+      </div>
+
+      <div class="opt">
+        <div class="opt-h"><span>Основа: <b id="baseLbl">на підрамнику</b></span><a href="#">Яку обрати?</a></div>
+        <div class="chips" id="baseChips">
+          <button class="chip on" data-price="850" data-lbl="на підрамнику"><b>На підрамнику</b><small>Готова до стіни · 850 ₴</small></button>
+          <button class="chip" data-price="690" data-lbl="в рулоні"><b>Без підрамника</b><small>У тубусі · 690 ₴</small></button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt-h"><span>Розмір: <b>40×50 см</b></span><a href="#">Таблиця розмірів</a></div>
+        <div class="chips">
+          <button class="chip dis"><b>30×40</b><small>Немає</small></button>
+          <button class="chip on"><b>40×50</b><small>Хіт</small></button>
+          <button class="chip dis"><b>50×65</b><small>Немає</small></button>
+        </div>
+      </div>
+
+      <div class="ask"><span>Часті питання:</span><button data-a="0">Що в наборі?</button><button data-a="1">Чи вистачить страз?</button><button data-a="2">Чи підійде новачку?</button><button data-a="3">Коли доставка?</button></div>
+      <div class="ans" id="ans"></div>
+      <div class="buybox">
+        <div class="price-row">
+          <div class="price" id="price">850 <small>₴</small></div>
+          <div class="club">★ −5% для клієнтів клубу · <span style="text-decoration:underline">увійти</span></div>
+        </div>
+        <div class="stock"><i></i>В наявності <span>· відправимо сьогодні до 17:00</span></div>
+        <label class="upsell"><input type="checkbox" id="ups"><img src="img/a2.webp" alt=""><span><b>+ Органайзер «Лапка» 6 в 1</b><small>Стрази не розсипаються · часто купують разом</small></span><b class="up-p">+395 ₴</b></label>
+        <div class="actions">
+          <div class="qty"><button id="minus" aria-label="Менше">−</button><output id="q">1</output><button id="plus" aria-label="Більше">+</button></div>
+          <button class="btn btn-main" id="buy"><svg class="i"><use href="#cart"/></svg><span>Додати в кошик</span></button>
+          <button class="btn btn-ghost">Купити в 1 клік</button>
+        </div>
+        <div class="pay-later"><div class="pp"><span>Apple Pay</span><span>Google Pay</span><span>Оплата частинами</span></div><span>або <b>3 × 284 ₴</b></span></div>
+
+        <div class="gift">
+          <img src="img/lak.webp" alt="">
+          <div><small>🎁 Подарунок до замовлення</small><br><b>Лак акриловий ColorArt 20 мл</b><s>95 ₴</s></div>
+        </div>
+
+        <div class="deliv">
+          <div class="deliv-row"><span class="ic"><svg class="i"><use href="#pin"/></svg></span><div>Доставка в <span class="city">Київ</span><small>Змінити місто</small></div></div>
+          <div class="deliv-row"><span class="ic"><svg class="i"><use href="#truck"/></svg></span><div>Нова Пошта — відділення / поштомат<small>Отримаєте <span class="when">завтра, 17 листопада</span> · від 90 ₴</small></div></div>
+          <div class="deliv-row"><span class="ic"><svg class="i"><use href="#box"/></svg></span><div>Кур'єр Нової Пошти<small>17–18 листопада · від 130 ₴</small></div></div>
+        </div>
+
+        <div class="trust">
+          <div><svg class="i"><use href="#shield"/></svg>Оплата при отриманні</div>
+          <div><svg class="i"><use href="#return"/></svg>14 днів на повернення</div>
+          <div><svg class="i"><use href="#spark"/></svg>Повний комплект інструментів</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUNDLE -->
+  <section class="blk">
+    <div class="blk-h"><div><h2 class="serif">Купують разом</h2><p>Зберіть усе для першої картини за один раз — і отримайте знижку 10%</p></div></div>
+    <div class="bundle">
+      <div class="bundle-items" id="bundle">
+        <div class="bitem on fixed" data-p="850"><span class="ck"><svg class="i"><use href="#check"/></svg></span><img src="img/g1.webp" alt=""><p>Різдвяна казка 40×50, на підрамнику</p><b>850 ₴</b></div>
+        <span class="plus">+</span>
+        <div class="bitem on" data-p="395"><span class="ck"><svg class="i"><use href="#check"/></svg></span><img src="img/a2.webp" alt=""><p>Органайзер «Лапка» 6 в 1 для страз</p><b>395 ₴</b></div>
+        <span class="plus">+</span>
+        <div class="bitem on" data-p="750"><span class="ck"><svg class="i"><use href="#check"/></svg></span><img src="img/a1.webp" alt=""><p>Органайзер-кейс 97 предметів з інструментами</p><b>750 ₴</b></div>
+        <span class="plus">+</span>
+        <div class="bitem" data-p="1250"><span class="ck"><svg class="i"><use href="#check"/></svg></span><img src="img/a3.webp" alt=""><p>Органайзер-кейс на 32 контейнери, на блискавці</p><b>1 250 ₴</b></div>
+      </div>
+      <div class="bsum">
+        <span>Разом за <b id="bCount">3 товари</b></span>
+        <span class="old" id="bOld">1 995 ₴</span>
+        <span class="new" id="bNew">1 796 ₴</span>
+        <span class="save" id="bSave">Економія 199 ₴ · безкоштовна доставка</span>
+        <button class="btn btn-main" id="bBuy">Додати комплект</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="blk" id="details">
+    <div class="tabs">
+      <a class="tab on" href="#details">Опис</a><a class="tab" href="#specs">Характеристики</a><a class="tab" href="#reviews">Відгуки<sup>28</sup></a><a class="tab" href="#faq">Доставка і оплата</a>
+    </div>
+    <div class="about">
+      <div>
+        <h3 class="serif">Засніжене місто, ліхтар і різдвяний вінок</h3>
+        <p>Затишний зимовий сюжет, який іскритиметься на стіні весь сезон. Повна закладка квадратними стразами дає рівну «піксельну» поверхню, а 32 відтінки передають і холодне світло снігу, і теплі вогні в вікнах.</p>
+        <p>Підійде як хобі-антистрес на зимові вечори та як подарунок, зроблений своїми руками.</p>
+        <div class="kit">
+          <div><svg class="i"><use href="#check"/></svg>Полотно з клейовою основою</div>
+          <div><svg class="i"><use href="#check"/></svg>Дерев'яний підрамник</div>
+          <div><svg class="i"><use href="#check"/></svg>Стрази в пакетиках з номерами</div>
+          <div><svg class="i"><use href="#check"/></svg>Стілус, пінцет, віск, лоток</div>
+        </div>
+        <h3 class="serif" style="margin-top:28px">Як почати — 4 кроки</h3>
+        <ol class="steps">
+          <li>Знімайте захисну плівку лише з невеликої ділянки — так клей не висохне і не запилиться.</li>
+          <li>Розсипте стрази потрібного номера в лоток і злегка струсніть — вони стануть гранню догори.</li>
+          <li>Викладайте квадратні стрази в шаховому порядку — ряди вийдуть рівними.</li>
+          <li>За бажання покрийте готову роботу лаком — він уже є у вашому замовленні 🎁</li>
+        </ol>
+      </div>
+      <figure class="inroom"><img src="img/g3.webp" alt="Картина в інтер'єрі"><figcaption>Так виглядатиме у вітальні · 40×50 см</figcaption></figure>
+    </div>
+
+    <dl class="specs" id="specs">
+      <div><dt>Бренд</dt><dd><a href="#">Color Art</a></dd></div>
+      <div><dt>Артикул</dt><dd>R-SP084</dd></div>
+      <div><dt>Розмір</dt><dd>40 × 50 см</dd></div>
+      <div><dt>Підрамник</dt><dd>Так</dd></div>
+      <div><dt>Форма страз</dt><dd>Квадратні</dd></div>
+      <div><dt>Кількість кольорів</dt><dd>32</dd></div>
+      <div><dt>Тип заповнення</dt><dd>Повна закладка</dd></div>
+      <div><dt>Тематика</dt><dd><a href="#">Новорічні</a>, <a href="#">Зима</a></dd></div>
+      <div><dt>Країна виробництва</dt><dd>Україна</dd></div>
+      <div><dt>Складність</dt><dd>●●○ Середня</dd></div>
+    </dl>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="blk" id="reviews">
+    <div class="blk-h"><div><h2 class="serif">Відгуки покупців</h2><p>Приклад блоку — реальні відгуки підтягуються з бази магазину</p></div><a href="#">Написати відгук →</a></div>
+    <div class="rv">
+      <div class="rv-sum">
+        <div class="big">4.9</div>
+        <div class="stars" style="margin:8px 0 4px"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <small style="color:var(--muted)">на основі 28 відгуків</small>
+        <div class="bars">
+          <div>5<span><i style="width:89%"></i></span>25</div>
+          <div>4<span><i style="width:11%"></i></span>3</div>
+          <div>3<span><i style="width:0"></i></span>0</div>
+          <div>2<span><i style="width:0"></i></span>0</div>
+          <div>1<span><i style="width:0"></i></span>0</div>
+        </div>
+        <button class="btn btn-ghost" style="width:100%;height:48px"><svg class="i"><use href="#cam"/></svg>Додати фото роботи</button>
+      </div>
+      <div class="rv-list">
+        <article class="rcard">
+          <header><span class="ava" style="background:#b86ad6">О</span><div class="who"><b>Олена</b><small>Львів · 2 тижні тому</small></div><span class="ok"><svg class="i"><use href="#check"/></svg>Купила тут</span></header>
+          <div class="stars" style="margin-bottom:8px"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <p>Стразів вистачило з запасом, полотно липке, нічого не відходить. Викладала два тижні по вечорах — дуже заспокоює. Лак у подарунок приємно здивував!</p>
+          <div class="rphotos"><img src="img/g8.webp" alt=""><img src="img/g9.webp" alt=""><img src="img/g6.webp" alt=""></div>
+          <div class="rfoot"><button><svg class="i"><use href="#like"/></svg>Корисно · 12</button><button>Відповісти</button></div>
+        </article>
+        <article class="rcard">
+          <header><span class="ava" style="background:#4a9a8c">А</span><div class="who"><b>Андрій</b><small>Київ · місяць тому</small></div><span class="ok"><svg class="i"><use href="#check"/></svg>Купив тут</span></header>
+          <div class="stars" style="margin-bottom:8px"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <p>Брав дружині на Миколая разом з органайзером. Доставка наступного дня, все акуратно запаковано.</p>
+          <div class="rfoot"><button><svg class="i"><use href="#like"/></svg>Корисно · 5</button><button>Відповісти</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="blk" id="faq">
+    <div class="blk-h"><div><h2 class="serif">Доставка, оплата, повернення</h2></div></div>
+    <div class="faq">
+      <details open><summary>Коли я отримаю замовлення?</summary><p>Замовлення до 17:00 відправляємо того ж дня Новою Поштою. По Україні — 1–2 дні, вартість від 90 ₴ за тарифами перевізника. Якщо товари з різних складів — посилок може бути кілька, але ви платите лише за одну доставку.</p></details>
+      <details><summary>Як можна оплатити?</summary><p>Карткою онлайн, Apple Pay / Google Pay, частинами, переказом на рахунок або при отриманні. Замовлення до 500 ₴ — тільки за передоплатою.</p></details>
+      <details><summary>Чи можна повернути набір?</summary><p>Так, протягом 14 днів, якщо набір не відкривали, збережена заводська упаковка і маркування. Транспортні витрати сплачує покупець.</p></details>
+      <details><summary>Чим відрізняється «на підрамнику» від «без підрамника»?</summary><p>На підрамнику полотно вже натягнуте на дерев'яну раму — після завершення картину можна одразу вішати. Без підрамника полотно приходить у рулоні, його потрібно оформити в рамку самостійно.</p></details>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="blk">
+    <div class="blk-h"><div><h2 class="serif">Схожі сюжети</h2><p>Підібрано за тематикою та розміром</p></div><a href="#">Усі 1 240 наборів →</a></div>
+    <div class="rail" id="rail"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo" style="color:#fff"><span class="mark">В</span>ВсеТак</div><p style="margin-top:14px;max-width:300px">Магазин товарів для рукоділля: алмазна мозаїка, картини за номерами, органайзери та інструменти.</p></div>
+      <div><h4>Покупцям</h4><ul><li><a href="#">Доставка і оплата</a></li><li><a href="#">Обмін і повернення</a></li><li><a href="#">Клуб постійних клієнтів</a></li><li><a href="#">Подарункові сертифікати</a></li></ul></div>
+      <div><h4>Каталог</h4><ul><li><a href="#">Алмазна мозаїка</a></li><li><a href="#">Картини за номерами</a></li><li><a href="#">Органайзери</a></li><li><a href="#">Рамки</a></li></ul></div>
+      <div><h4>Знижка 10% на перше замовлення</h4><p>Підпишіться — і отримайте промокод та добірку новинок.</p><form class="sub" onsubmit="event.preventDefault();toast('Готово! Промокод уже на пошті (демо)')"><input type="email" placeholder="Ваш email"><button>OK</button></form></div>
+    </div>
+    <div class="fbot"><span>© 2026 ВсеТак · концепт редизайну</span><span>Пн–Пт 9:00–18:00 · 097 285 43 70</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <div><div class="p" id="mPrice">850 ₴</div><small>В наявності</small></div>
+  <button class="btn btn-main" id="mBuy"><svg class="i"><use href="#cart"/></svg>В кошик</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик">
+  <div class="dh"><h3 class="serif">Кошик</h3><button id="dClose" aria-label="Закрити"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db">
+    <div class="ditem"><img src="img/g1.webp" alt=""><div><b>Різдвяна казка 40×50</b><small id="dSub">На підрамнику · 1 шт.</small></div><b style="margin-left:auto" id="dSum">850 ₴</b></div>
+    <div class="ditem" style="margin-top:14px"><img src="img/lak.webp" alt="" style="object-fit:contain;background:var(--bg)"><div><b>Лак акриловий 20 мл</b><small>Подарунок</small></div><b style="margin-left:auto;color:var(--ok)">0 ₴</b></div>
+    <div class="progress"><div id="pText">Ще <b>650 ₴</b> до безкоштовної доставки</div><span><i id="pBar" style="width:57%"></i></span></div>
+  </div>
+  <div class="df"><div class="tot"><span>Разом</span><span id="dTot">850 ₴</span></div><a class="btn btn-main" href="checkout.html">Оформити замовлення</a><button class="btn btn-ghost" id="dCont">Продовжити покупки</button></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const imgs=[1,2,3,4,5,6,7,8,9].map(n=>`img/g${n}.webp`);
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('uk-UA').replace(/ /g,' ')+' ₴';
+const mobile=()=>matchMedia('(max-width:900px)').matches;
+
+// gallery
+const thumbs=$('#thumbs'),main=$('#main'),track=$('#track'),dots=$('#dots'),stage=$('#stage');
+imgs.forEach((src,i)=>{
+  const b=document.createElement('button');b.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
+  if(!i)b.classList.add('on');
+  b.onclick=()=>{main.style.opacity=0;setTimeout(()=>{main.src=src;main.style.opacity=1},150);thumbs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+  thumbs.append(b);
+  const d=document.createElement('i');if(!i)d.classList.add('on');dots.append(d);
+});
+function buildMobileTrack(){
+  if(mobile()&&track.children.length===1){
+    imgs.slice(1).forEach(s=>{const im=document.createElement('img');im.src=s;im.loading='lazy';im.alt='';track.append(im)});
+  }
+}
+buildMobileTrack();addEventListener('resize',buildMobileTrack);
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))});
+stage.addEventListener('mousemove',e=>{if(mobile())return;const r=stage.getBoundingClientRect();main.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;stage.classList.add('zoom')});
+stage.addEventListener('mouseleave',()=>stage.classList.remove('zoom'));
+
+// gallery tabs
+const G={all:[0,1,2,3,4,5,6,7,8],art:[0,1],room:[2],kit:[3,4,6],proc:[5,7,8]};
+document.querySelectorAll('#gtabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#gtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const ids=G[b.dataset.g];[...thumbs.children].forEach((t,i)=>t.style.display=ids.includes(i)?'':'none');
+  thumbs.children[ids[0]].click();
+  if(mobile()){const im=track.children[ids[0]];if(im)track.scrollTo({left:im.offsetLeft,behavior:'smooth'})}
+});
+// ask chips
+const ANS=['Полотно 40×50 на дерев\'яному підрамнику, стрази 32 кольорів у підписаних пакетиках, стілус, пінцет, віск і лоток. Лак — у подарунок 🎁','Так, стрази кладуть із запасом ~10%. Якщо раптом не вистачить якогось кольору — дошлемо безкоштовно, просто напишіть нам.','Так. Рівень «Середня»: великі однотонні ділянки неба і снігу викладаються легко. Для самого першого набору можна взяти 30×40.','Відправимо сьогодні до 17:00. Нова Пошта по Києву — завтра, 17 листопада. Безкоштовно від 1500 ₴.'];
+document.querySelectorAll('.ask button').forEach(b=>b.onclick=()=>{const on=b.classList.contains('on');document.querySelectorAll('.ask button').forEach(x=>x.classList.remove('on'));
+  const a=document.getElementById('ans');if(on){a.classList.remove('on');return}b.classList.add('on');a.textContent=ANS[+b.dataset.a];a.classList.add('on')});
+// fav
+let favs=1;
+$('#fav').onclick=e=>{e.stopPropagation();const on=$('#fav').classList.toggle('on');favs+=on?1:-1;$('#favBadge').textContent=favs;$('#favBadge').classList.toggle('on',favs>0);toast(on?'Додано в бажане':'Прибрано з бажаного')};
+$('#favBadge').classList.add('on');
+
+// options & qty
+let price=850,qty=1,base='На підрамнику';
+document.querySelectorAll('#baseChips .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#baseChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  price=+c.dataset.price;base=c.querySelector('b').textContent;$('#baseLbl').textContent=c.dataset.lbl;upd();
+});
+$('#plus').onclick=()=>{qty++;upd()};$('#minus').onclick=()=>{qty=Math.max(1,qty-1);upd()};
+function upd(){$('#q').textContent=qty;$('#price').innerHTML=`${(price*qty).toLocaleString('uk-UA').replace(/ /g,' ')} <small>₴</small>`;$('#mPrice').textContent=fmt(price*qty)}
+
+// cart
+let cart=0;
+function add(){
+  try{const c=JSON.parse(localStorage.getItem('vt_cart')||'[]');const it=c.find(x=>x.id==='p01');it?it.qty+=qty:c.push({id:'p01',qty});if($('#ups').checked&&!c.find(x=>x.id==='a_lapka'))c.push({id:'a_lapka',qty:1});localStorage.setItem('vt_cart',JSON.stringify(c))}catch(e){}
+  cart+=qty;const b=$('#cartBadge');b.textContent=cart;b.classList.add('on');
+  const btn=$('#buy');btn.classList.add('added');btn.querySelector('span').textContent='Додано ✓';
+  setTimeout(()=>{btn.classList.remove('added');btn.querySelector('span').textContent='Додати в кошик'},1600);
+  const tot=price*cart;$('#dSub').textContent=`${base} · ${cart} шт.`;$('#dSum').textContent=fmt(tot);$('#dTot').textContent=fmt(tot);
+  const left=Math.max(0,1500-tot);$('#pText').innerHTML=left?`Ще <b>${fmt(left)}</b> до безкоштовної доставки`:'🎉 Доставка безкоштовна';$('#pBar').style.width=Math.min(100,tot/15)+'%';
+  openCart();
+}
+function openCart(){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeCart(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#buy').onclick=add;$('#mBuy').onclick=add;$('#cartTop').onclick=openCart;
+$('#scrim').onclick=closeCart;$('#dClose').onclick=closeCart;$('#dCont').onclick=closeCart;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();document.querySelector('.search input').focus()}});
+
+// sku copy
+$('#sku').onclick=()=>{navigator.clipboard?.writeText('R-SP084').catch(()=>{});toast('Артикул скопійовано')};
+
+// bundle
+const bitems=[...document.querySelectorAll('.bitem')];
+bitems.forEach(b=>{if(!b.classList.contains('fixed'))b.onclick=()=>{b.classList.toggle('on');b.classList.toggle('off',!b.classList.contains('on'));calcB()}});
+function calcB(){
+  const on=bitems.filter(b=>b.classList.contains('on'));const sum=on.reduce((s,b)=>s+ +b.dataset.p,0);
+  const disc=on.length>1?Math.round(sum*.1):0;
+  $('#bCount').textContent=on.length+(on.length===1?' товар':on.length<5?' товари':' товарів');
+  $('#bOld').textContent=disc?fmt(sum):'';$('#bNew').textContent=fmt(sum-disc);
+  $('#bSave').textContent=disc?`Економія ${fmt(disc)}${sum-disc>=1500?' · безкоштовна доставка':''}`:'Додайте аксесуар — отримаєте −10%';
+}
+calcB();
+$('#bBuy').onclick=()=>toast('Комплект додано в кошик (демо)');
+
+// related
+const rel=[['r1','Ведмедики. Алмазна мозаїка, повна закладка',718,4.8],['r2','Час пити чай. Алмазна мозаїка',355,4.9],['r3','Сад. Алмазна мозаїка, квадратні',564,4.7],['r4','Романтичні троянди',746,5.0],['r5','Будинок в саду',849,4.9],['r6','Одні вдома. Алмазна мозаїка',539,4.8]];
+$('#rail').innerHTML=rel.map(([i,n,p,r])=>`<a class="card" href="product.html"><div class="ph"><img src="img/${i}.webp" alt="" loading="lazy"><span class="f"><svg class="i"><use href="#heart"/></svg></span></div><div class="bd"><div class="nm">${n}</div><div class="rt"><svg><use href="#star"/></svg>${r.toFixed(1)}</div><div class="pr"><b>${fmt(p)}</b><span class="add"><svg class="i"><use href="#cart"/></svg></span></div></div></a>`).join('');
+document.querySelectorAll('.card .add').forEach(a=>a.onclick=e=>{e.preventDefault();toast('Додано в кошик (демо)')});
+
+// tabs active on scroll
+const tabs=[...document.querySelectorAll('.tab')];const secs=tabs.map(t=>document.querySelector(t.getAttribute('href')));
+addEventListener('scroll',()=>{
+  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)k=i});tabs.forEach((t,i)=>t.classList.toggle('on',i===k));
+  $('#mbar').classList.toggle('show',$('#buy').getBoundingClientRect().bottom<0);
+},{passive:true});
+
+// toast
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+</script>
+</body>
+</html>

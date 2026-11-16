@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВсеТак — головна (концепт)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* HERO */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:48px 0 24px}
+.hero h1{font-size:58px;line-height:1.04;margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7a3fa8,#d16aa0 50%,#e8b04a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#4a4253;max-width:520px}
+.hero .ctas{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
+.hero .ctas .btn{height:56px;font-size:16px}
+.proof{display:flex;gap:28px;flex-wrap:wrap}
+.proof div{font-size:13px;color:var(--muted)}
+.proof b{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.canvas-wrap{position:relative;justify-self:center;width:100%;max-width:520px}
+.frame{background:#fff;border-radius:26px;padding:16px;box-shadow:0 30px 60px rgba(70,30,100,.16),0 2px 6px rgba(0,0,0,.05);transform:rotate(1.2deg)}
+#mosaic{width:100%;height:auto;display:block;border-radius:14px;background:#f1edf4;cursor:crosshair;touch-action:pan-y}
+.float{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.float.a{left:-34px;bottom:56px}
+.float.b{right:-24px;top:40px}
+.float .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.float b{display:block;font-size:15px}
+.meter{width:120px;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#d16aa0);width:0}
+.hint-try{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* THEMES */
+.themes{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.theme{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:700;font-size:14px}
+.theme .ci{width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;position:relative;background:#eee;transition:transform .25s,box-shadow .25s}
+.theme:hover .ci{transform:translateY(-4px) rotate(-1.5deg);box-shadow:var(--shadow)}
+.theme img{width:100%;height:100%;object-fit:cover}
+.theme small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:-6px}
+
+/* HOW */
+.how{background:var(--surface);border-radius:28px;padding:44px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.how h2{font-size:34px;line-height:1.15;margin:8px 0 14px}
+.how p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border-radius:20px;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.step .n{font:600 46px Fraunces,serif;color:var(--brand);opacity:.22;position:absolute;right:16px;top:6px}
+.step h4{font-size:17px;margin:14px 0 6px}
+.step p{font-size:13.5px}
+.illu{height:110px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.illu.grid1{background-image:linear-gradient(#e7e1ec 1px,transparent 1px),linear-gradient(90deg,#e7e1ec 1px,transparent 1px);background-size:14px 14px;font:700 10px Manrope;color:#b3a9be}
+.drills{display:flex;gap:6px}
+.drills i{width:20px;height:20px;border-radius:5px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12),inset 3px 3px 0 rgba(255,255,255,.5);animation:pop 2.4s infinite}
+.drills i:nth-child(2){animation-delay:.2s}.drills i:nth-child(3){animation-delay:.4s}.drills i:nth-child(4){animation-delay:.6s}
+@keyframes pop{0%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+.kitline{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.kitline span{font-size:12.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-ink);padding:6px 11px;border-radius:999px}
+
+/* QUIZ */
+.quiz{border-radius:28px;background:linear-gradient(135deg,#2a1840,#4a2470 60%,#7a3fa8);color:#fff;padding:44px;display:grid;grid-template-columns:1fr 1.25fr;gap:40px;position:relative;overflow:hidden}
+.quiz::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(rgba(232,176,74,.35),transparent 70%)}
+.quiz h2{font-size:36px;line-height:1.1;margin:8px 0 12px}
+.quiz .eyebrow{color:var(--accent)}
+.quiz p{color:#d9cce8}
+.qcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px;position:relative;z-index:1;min-height:300px}
+.qprog{display:flex;gap:6px;margin-bottom:18px}
+.qprog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.qprog i.on{background:var(--accent)}
+.qq{font-size:20px;font-weight:800;margin-bottom:16px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;text-align:left;font-weight:700;display:flex;gap:12px;align-items:center;transition:transform .15s,box-shadow .15s}
+.qopt:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.qopt span{font-size:24px}
+.qopt small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.qres{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.qres a{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;font-size:12px;font-weight:700}
+.qres img{aspect-ratio:1;object-fit:cover;width:100%}
+.qres div{padding:8px}
+.qback{color:#d9cce8;font-size:13px;margin-top:16px;text-decoration:underline}
+
+/* SIZE */
+.sizer{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+.wall{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(#efe8e1,#e6ddd3);aspect-ratio:16/10}
+.wall .pic{position:absolute;left:50%;bottom:44%;transform:translateX(-50%);background:#fff;padding:5px;border-radius:3px;box-shadow:0 10px 24px rgba(60,40,20,.25);transition:all .45s cubic-bezier(.3,1.3,.5,1)}
+.wall .pic img{width:100%;height:100%;object-fit:cover}
+.wall svg.sofa{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:78%}
+.wall .floor{position:absolute;left:0;right:0;bottom:0;height:9%;background:#d8cabb}
+.wall .ruler{position:absolute;left:16px;top:16px;font-size:12px;font-weight:700;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px}
+.sizes{display:grid;gap:10px;margin:18px 0}
+.sz{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;transition:all .15s}
+.sz.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.sz b{font-size:16px}
+.sz small{display:block;color:var(--muted);font-size:12.5px}
+.sz .r{text-align:right;font-weight:700}
+
+/* XMAS */
+.xmas{border-radius:28px;overflow:hidden;position:relative;color:#fff;background:#14213d url(img/p/p15.webp) center/cover;min-height:380px;display:flex;align-items:center}
+.xmas::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,40,.92) 30%,rgba(10,16,40,.2))}
+.xmas .in{position:relative;padding:48px;max-width:560px}
+.xmas h2{font-size:42px;line-height:1.08;margin:10px 0 12px}
+.xmas p{color:#d2d9ee}
+.count{display:flex;gap:10px;margin:22px 0}
+.count div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;text-align:center;min-width:72px}
+.count b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.count small{font-size:11.5px;color:#c3cbe3}
+#snow{position:absolute;inset:0;pointer-events:none}
+
+/* COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cmp{border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;background:#fff;border:1px solid var(--line)}
+.cmp h3{font-size:24px;margin-bottom:8px}
+.cmp ul{list-style:none;display:grid;gap:6px;font-size:14px;color:#4a4253;margin:12px 0 18px}
+.cmp li::before{content:"✦ ";color:var(--brand)}
+.cmp img{border-radius:16px;aspect-ratio:4/5;object-fit:cover}
+
+/* UGC */
+.ugc{columns:4;column-gap:14px}
+.ugc figure{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;position:relative}
+.ugc figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+
+/* VALUES */
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.val{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.val .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:12px}
+.val h4{font-size:16px;margin-bottom:4px}
+.val p{font-size:13.5px;color:var(--muted)}
+.tg{margin-top:18px;border-radius:24px;background:#e9f4fb;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.tg h3{font-size:22px}
+.tg p{color:#4a5a66;font-size:14px}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:48px}
+  .themes{grid-template-columns:repeat(4,1fr)}
+  .how,.quiz,.sizer{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr 1fr}
+  .values{grid-template-columns:1fr 1fr}
+  .ugc{columns:3}
+  .float.a{left:-8px}.float.b{right:-8px}
+}
+@media (max-width:640px){
+  .hero{padding-top:24px}
+  .hero h1{font-size:36px}
+  .hero p.lead{font-size:16px}
+  .hero .ctas{flex-direction:column}
+  .hero .ctas .btn{width:100%}
+  .proof{gap:18px}
+  .float{display:none}
+  .frame{padding:10px;border-radius:20px}
+  .themes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:96px;overflow-x:auto;scrollbar-width:none;gap:12px}
+  .theme .ci{border-radius:22px}
+  .how,.quiz{padding:24px;border-radius:22px}
+  .how h2,.quiz h2{font-size:27px}
+  .steps{grid-template-columns:1fr}
+  .qcard{padding:18px}
+  .qopts{grid-template-columns:1fr}
+  .qres{grid-template-columns:1fr 1fr}
+  .xmas .in{padding:28px 22px}
+  .xmas h2{font-size:30px}
+  .count div{min-width:0;flex:1;padding:8px}
+  .compare{grid-template-columns:1fr}
+  .cmp{grid-template-columns:1fr 100px;padding:20px}
+  .ugc{columns:2;column-gap:10px}
+  .values{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Алмазна мозаїка · Картини за номерами</span>
+      <h1 class="serif">Створіть картину, яка <em>сяє</em> — навіть якщо ніколи не малювали</h1>
+      <p class="lead">Готові набори з усім необхідним: полотно з номерами, стрази, інструменти й лак у подарунок. Просто знаходите номер — і викладаєте.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#quiz"><svg class="i"><use href="#spark"/></svg>Підібрати набір за 30 сек</a>
+        <a class="btn btn-ghost" href="catalog.html">Дивитись 1 200+ сюжетів</a>
+      </div>
+      <div class="proof">
+        <div><b>4.9 ★</b>2 300+ відгуків</div>
+        <div><b>Сьогодні</b>відправка до 17:00</div>
+        <div><b>14 днів</b>на обмін і повернення</div>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <div class="frame"><canvas id="mosaic" width="520" height="650" aria-label="Анімація: картина збирається зі страз"></canvas></div>
+      <div class="float a"><span class="dot"><svg class="i"><use href="#i-grid"/></svg></span><div><b id="pct">0% викладено</b><small style="color:var(--muted)">«Різдвяна казка», 40×50</small><div class="meter"><i id="meter"></i></div></div></div>
+      <div class="float b"><span class="dot">💎</span><div><b>32 кольори</b><small style="color:var(--muted)">стрази з номерами</small></div></div>
+      <div class="hint-try">👆 Проведіть по картині — викладіть стрази самі</div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="blk" style="margin-top:56px">
+    <div class="blk-h"><div><h2 class="serif">Оберіть настрій</h2><p>Понад 30 тематик — від затишних зимових вечорів до української природи</p></div><a class="more" href="catalog.html">Усі тематики →</a></div>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="blk">
+    <div class="how">
+      <div>
+        <span class="eyebrow">Вперше тут?</span>
+        <h2 class="serif">Це простіше, ніж здається</h2>
+        <p>Алмазна мозаїка — як розмальовка за номерами, тільки замість фарби блискучі стрази. Не потрібні навички малювання — лише трохи терпіння і гарний серіал 🙂</p>
+        <div class="kitline"><span>Полотно з номерами</span><span>Стрази</span><span>Стілус і пінцет</span><span>Лоток</span><span>Лак 🎁</span></div>
+        <a class="btn btn-ghost btn-sm" href="product.html" style="margin-top:22px">Подивитись приклад набору →</a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div class="illu grid1">12 12 7 7 3 3<br>12 7 7 3 3 1</div><h4>Знайдіть номер</h4><p>Кожна клітинка полотна підписана номером кольору — як у розмальовці.</p></div>
+        <div class="step"><span class="n">2</span><div class="illu"><div class="drills"><i style="background:#c2324b"></i><i style="background:#e8b04a"></i><i style="background:#3f7fbf"></i><i style="background:#2f9e6a"></i></div></div><h4>Візьміть стразу</h4><p>Стілус з воском підхоплює камінчик — і ви ставите його на липку основу.</p></div>
+        <div class="step"><span class="n">3</span><div class="illu" style="background:url(img/p/p01.webp) center/cover"></div><h4>Милуйтеся</h4><p>Картина сяє під світлом. Покрийте лаком — і вона на стіні.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="blk" id="quiz">
+    <div class="quiz">
+      <div>
+        <span class="eyebrow">Підбір за 30 секунд</span>
+        <h2 class="serif">Не знаєте, з чого почати? Підкажемо</h2>
+        <p>3 простих запитання — і ви отримаєте добірку наборів, які підійдуть саме вам: за складністю, часом і сюжетом.</p>
+      </div>
+      <div class="qcard" id="qcard"></div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="blk">
+    <div class="blk-h"><div><h2 class="serif">Хіти цього тижня</h2><p>Те, що найчастіше кладуть у кошик</p></div><a class="more" href="catalog.html">Дивитись усі →</a></div>
+    <div class="rail" id="hits"></div>
+  </section>
+
+  <!-- SIZE ON WALL -->
+  <section class="blk">
+    <div class="sizer">
+      <div class="wall" id="wall">
+        <span class="ruler" id="ruler">Диван ≈ 200 см</span>
+        <div class="pic" id="pic"><img src="img/p/p19.webp" alt=""></div>
+        <svg class="sofa" viewBox="0 0 400 120" aria-hidden="true"><rect x="20" y="30" width="360" height="60" rx="18" fill="#7d8b8c"/><rect x="0" y="45" width="50" height="60" rx="16" fill="#6c797a"/><rect x="350" y="45" width="50" height="60" rx="16" fill="#6c797a"/><rect x="40" y="62" width="320" height="40" rx="10" fill="#8e9c9d"/><rect x="40" y="104" width="10" height="16" fill="#5b4a3a"/><rect x="350" y="104" width="10" height="16" fill="#5b4a3a"/><rect x="70" y="40" width="60" height="34" rx="10" fill="#d9a6b8"/><rect x="270" y="40" width="60" height="34" rx="10" fill="#e8c27a"/></svg>
+      </div>
+      <div>
+        <span class="eyebrow">Примірка на стіні</span>
+        <h2 class="serif" style="font-size:32px;line-height:1.15;margin:8px 0 6px">Який розмір обрати?</h2>
+        <p style="color:var(--muted)">Подивіться, як картина виглядатиме над диваном, і скільки часу займе.</p>
+        <div class="sizes" id="sizes"></div>
+        <a class="btn btn-main" id="sizeCta" href="catalog.html">Показати набори 40×50</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- XMAS -->
+  <section class="blk">
+    <div class="xmas">
+      <canvas id="snow"></canvas>
+      <div class="in">
+        <span class="eyebrow" style="color:var(--accent)">Новорічна колекція 2026</span>
+        <h2 class="serif">Подарунок, який зроблять своїми руками</h2>
+        <p>Замовте до 3 грудня — і набір встигне до Миколая. Подарункова упаковка безкоштовно.</p>
+        <div class="count" id="count"></div>
+        <a class="btn btn-light" href="catalog.html?theme=Новорічні">Дивитись 48 новорічних сюжетів →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="blk">
+    <div class="blk-h"><div><h2 class="serif">Мозаїка чи фарби?</h2><p>Обидва варіанти — для початківців. Різниця в ефекті та процесі.</p></div></div>
+    <div class="compare">
+      <a class="cmp" href="catalog.html"><div><span class="eyebrow">Алмазна мозаїка</span><h3 class="serif">Сяє і медитативно</h3><ul><li>Блискуча «піксельна» поверхня</li><li>Без бруду і запаху</li><li>Можна відкласти й продовжити будь-коли</li></ul><span class="btn btn-main btn-sm">Від 450 ₴</span></div><img src="img/p/p08.webp" alt=""></a>
+      <a class="cmp" href="catalog.html?type=pbn"><div><span class="eyebrow">Картини за номерами</span><h3 class="serif">Як справжній живопис</h3><ul><li>Мазки фарби і фактура полотна</li><li>Фарби металік для акцентів</li><li>Готово за кілька вечорів</li></ul><span class="btn btn-main btn-sm">Від 523 ₴</span></div><img src="img/p/p21.webp" alt=""></a>
+    </div>
+  </section>
+
+  <!-- UGC -->
+  <section class="blk">
+    <div class="blk-h"><div><h2 class="serif">Роботи наших рукодільниць</h2><p>Діліться результатом з <b>#vsetak_art</b> — найкращі потрапляють сюди і отримують знижку 15%. <i style='color:#a59bb0'>(у концепті — фото товарів як приклад)</i></p></div><a class="more" href="#">Instagram →</a></div>
+    <div class="ugc" id="ugc"></div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="blk">
+    <div class="values">
+      <div class="val"><div class="ic"><svg class="i"><use href="#truck"/></svg></div><h4>Відправка в день замовлення</h4><p>Нова Пошта: відділення, поштомат або кур'єр. Безкоштовно від 1500 ₴.</p></div>
+      <div class="val"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h4>Оплата як зручно</h4><p>Карткою, Apple/Google Pay, частинами або при отриманні.</p></div>
+      <div class="val"><div class="ic"><svg class="i"><use href="#box"/></svg></div><h4>Повний комплект</h4><p>Якщо не вистачило страз — дошлемо безкоштовно.</p></div>
+      <div class="val"><div class="ic"><svg class="i"><use href="#return"/></svg></div><h4>14 днів на повернення</h4><p>Не підійшов сюжет — обміняємо на інший.</p></div>
+    </div>
+    <div class="tg"><div><h3 class="serif">Клуб рукодільниць у Telegram</h3><p>Новинки раніше за всіх, лайфхаки, закриті знижки і конкурси робіт.</p></div><a class="btn btn-main" href="https://t.me/IM_VseTak">Приєднатися</a></div>
+  </section>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+mountLayout('');
+
+/* ---------- живий мозаїчний хіро ---------- */
+(function(){
+  const cv=$('#mosaic'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,S=10,C=W/S,R=H/S;
+  const img=new Image();img.src='img/p/p01.webp';
+  let cols=null,crop,done=new Uint8Array(C*R),order=[],k=0,filled=0,hold=0;
+  img.onload=()=>{
+    const off=document.createElement('canvas');off.width=C;off.height=R;const o=off.getContext('2d');
+    // cover-fit
+    const ir=img.width/img.height,cr=C/R;let sw=img.width,sh=img.height,sx=0,sy=0;
+    if(ir>cr){sw=img.height*cr;sx=(img.width-sw)/2}else{sh=img.width/cr;sy=(img.height-sh)/2}
+    o.drawImage(img,sx,sy,sw,sh,0,0,C,R);crop=[sx,sy,sw,sh];
+    try{cols=o.getImageData(0,0,C,R).data}catch(e){ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);return}
+    for(let y=0;y<R;y++)for(let x=0;x<C;x++)order.push([x,y,(x+y)+Math.random()*9]);
+    order.sort((a,b)=>a[2]-b[2]);
+    reset();requestAnimationFrame(tick);
+  };
+  function blank(){ctx.fillStyle='#f4f0f6';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#e4dcea';ctx.lineWidth=1;
+    ctx.font='600 5px Manrope';ctx.fillStyle='#c4b8cd';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let y=0;y<R;y++)for(let x=0;x<C;x++){ctx.strokeRect(x*S+.5,y*S+.5,S-1,S-1);const i=(y*C+x)*4;ctx.fillText(((cols[i]>>5)+(cols[i+1]>>4))%32+1,x*S+S/2,y*S+S/2+.5)}}
+  function cell(x,y){const i=y*C+x;if(done[i])return;done[i]=1;filled++;const p=i*4,r=cols[p],g=cols[p+1],b=cols[p+2];
+    ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fillRect(x*S,y*S,S,S);
+    ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.moveTo(x*S,y*S);ctx.lineTo(x*S+S,y*S);ctx.lineTo(x*S+S/2,y*S+S/2);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.14)';ctx.beginPath();ctx.moveTo(x*S,y*S+S);ctx.lineTo(x*S+S,y*S+S);ctx.lineTo(x*S+S/2,y*S+S/2);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.08)';ctx.strokeRect(x*S+.5,y*S+.5,S-1,S-1);}
+  function reset(){done.fill(0);k=0;filled=0;blank()}
+  const pct=$('#pct'),meter=$('#meter');
+  function tick(){
+    if(k<order.length){for(let n=0;n<38&&k<order.length;n++,k++){const[x,y]=order[k];cell(x,y)}}
+    else{hold++;if(hold>40&&hold<110){ctx.globalAlpha=.05;ctx.drawImage(img,...crop,0,0,W,H);ctx.globalAlpha=1}
+      if(hold>260){hold=0;reset()}}
+    const v=Math.round(filled/(C*R)*100);pct.textContent=hold>40?'Готово ✨ лак — і на стіну':v+'% викладено';meter.style.width=v+'%';
+    requestAnimationFrame(tick);
+  }
+  function paint(e){if(!cols)return;const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;
+    const x=Math.floor((t.clientX-r.left)/r.width*C),y=Math.floor((t.clientY-r.top)/r.height*R);
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<C&&Y<R&&dx*dx+dy*dy<=5)cell(X,Y)}}
+  cv.addEventListener('mousemove',paint);cv.addEventListener('touchmove',paint,{passive:true});
+})();
+
+/* ---------- тематики ---------- */
+const TI={'Новорічні':'p15','Квіти':'p13','Тварини':'p16','Природа':'p18','На кухню':'p09','Люди':'p11','Україна':'p17','Дитячі':'p12'};
+$('#themes').innerHTML=THEMES.map(t=>`<a class="theme" href="catalog.html?theme=${t}"><span class="ci"><img src="img/p/${TI[t]}.webp" alt="" loading="lazy"></span>${t}<small>${20+t.length*7} наборів</small></a>`).join('');
+
+/* ---------- хіти ---------- */
+$('#hits').innerHTML=['p01','p13','p08','p15','p22','p04','p10','p19'].map(id=>card(byId(id))).join('');
+
+/* ---------- квіз ---------- */
+const Q=[
+ {q:'Для кого набір?',o:[['🙋‍♀️','Для себе','хобі і релакс','me'],['👵','Мамі чи бабусі','подарунок','mom'],['🧒','Дитині','від 7 років','kid'],['🎁','Другу чи колезі','універсальний','friend']]},
+ {q:'Чи пробували раніше?',o:[['🌱','Ні, вперше','потрібно просто','new'],['✨','Так, трохи','вже знаю як','mid'],['💎','Я профі','хочу виклик','pro']]},
+ {q:'Скільки часу готові приділити?',o:[['☕','Кілька вечорів','до 20 год','s'],['📅','Тиждень-два','20–40 год','m'],['🏔️','Не поспішаю','понад 40 год','l']]},
+];
+let qs=0,ans=[];
+function drawQ(){
+  const c=$('#qcard');
+  if(qs<Q.length){const s=Q[qs];
+    c.innerHTML=`<div class="qprog">${Q.map((_,i)=>`<i class="${i<=qs?'on':''}"></i>`).join('')}</div><div class="qq">${s.q}</div><div class="qopts">${s.o.map(o=>`<button class="qopt" data-v="${o[3]}"><span>${o[0]}</span><div>${o[1]}<small>${o[2]}</small></div></button>`).join('')}</div>${qs?'<button class="qback" id="qb">← Назад</button>':''}`;
+    $$('.qopt',c).forEach(b=>b.onclick=()=>{ans[qs]=b.dataset.v;qs++;drawQ()});
+    const qb=$('#qb');if(qb)qb.onclick=()=>{qs--;drawQ()};
+  } else {
+    const [who,exp,time]=ans;
+    const maxLvl=exp==='new'?2:exp==='mid'?2:3, maxH={s:20,m:40,l:999}[time];
+    const themes={me:null,mom:['Квіти','Природа','Україна','На кухню'],kid:['Дитячі','Тварини'],friend:['На кухню','Новорічні','Тварини']}[who];
+    let res=PRODUCTS.filter(p=>p.level<=maxLvl&&p.hours<=maxH&&(!themes||themes.includes(p.theme)));
+    if(res.length<4)res=res.concat(PRODUCTS.filter(p=>p.level<=maxLvl&&!res.includes(p)).sort((a,b)=>a.hours-b.hours)).slice(0,4);
+    res=res.slice(0,4);
+    const size=time==='s'?'30×40':time==='m'?'40×50':'від 45×65';
+    c.innerHTML=`<div class="qprog">${Q.map(()=>'<i class="on"></i>').join('')}</div><div class="qq">Ваша добірка готова ✨</div>
+      <p style="color:#e6dcf2;font-size:14px">Рекомендуємо розмір <b style="color:#fff">${size}</b>, рівень «${LEVELS[Math.min(maxLvl,exp==='new'?1:maxLvl)]}». ${who==='mom'||who==='friend'?'Додамо подарункову упаковку безкоштовно 🎁':''}</p>
+      <div class="qres">${res.map(p=>`<a href="product.html"><img src="${p.img}" alt=""><div>${p.name}<br><span style="color:var(--brand)">${fmt(p.price)}</span></div></a>`).join('')}</div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-light btn-sm" href="catalog.html">Усі підходящі набори →</a><button class="qback" id="qr" style="margin:0">Пройти ще раз</button></div>`;
+    $('#qr').onclick=()=>{qs=0;ans=[];drawQ()};
+  }
+}
+drawQ();
+
+/* ---------- розмір на стіні ---------- */
+const SZ=[['30×40',30,40,'≈ 20 год','від 450 ₴','Легко · ідеально для старту'],['40×50',40,50,'≈ 35 год','від 490 ₴','Найпопулярніший розмір'],['45×65',45,65,'≈ 55 год','від 1 180 ₴','Акцент для вітальні'],['60×80',60,80,'≈ 85 год','від 2 400 ₴','Для досвідчених']];
+const pic=$('#pic');
+function setSize(i){const [n,w,h,t]=SZ[i];const wall=$('#wall').clientWidth, k=wall*0.78/200; // диван 200 см = 78% ширини
+  pic.style.width=w*k+'px';pic.style.height=h*k+'px';
+  $$('.sz').forEach((b,j)=>b.classList.toggle('on',i===j));$('#sizeCta').textContent=`Показати набори ${n}`;$('#ruler').textContent=`Картина ${n} см · диван ≈ 200 см`;}
+$('#sizes').innerHTML=SZ.map((s,i)=>`<button class="sz" data-i="${i}"><div><b>${s[0]} см</b><small>${s[5]}</small></div><div class="r">${s[4]}<small>${s[3]}</small></div></button>`).join('');
+$$('.sz').forEach(b=>b.onclick=()=>setSize(+b.dataset.i));
+setSize(1);addEventListener('resize',()=>setSize($$('.sz').findIndex(b=>b.classList.contains('on'))));
+
+/* ---------- відлік до Миколая ---------- */
+function cd(){const end=new Date('2026-12-03T23:59:59'),d=Math.max(0,end-new Date());
+  const p=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+  $('#count').innerHTML=p.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${['днів','год','хв','сек'][i]}</small></div>`).join('');}
+cd();setInterval(cd,1000);
+
+/* ---------- сніг ---------- */
+(function(){const c=$('#snow'),x=c.getContext('2d');let f=[];
+  function sz(){c.width=c.offsetWidth;c.height=c.offsetHeight;f=Array.from({length:70},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.6,s:Math.random()*.6+.2}))}
+  sz();addEventListener('resize',sz);
+  (function a(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.8)';f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.y/30)*.3;if(p.y>c.height)p.y=-4;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(a)})();
+})();
+
+/* ---------- UGC ---------- */
+const who=['@olena_art','@mariia.handmade','@tanya_dp','@kateryna.zp','@natalka_lviv','@iryna_kh','@svitlana.od','@anna.kyiv'];
+$('#ugc').innerHTML=['p02','p14','p05','p20','p16','p03','p11','p18'].map((id,i)=>`<figure><img src="img/p/${id}.webp" alt="" loading="lazy"><figcaption>${who[i]}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>
